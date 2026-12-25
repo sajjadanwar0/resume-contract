@@ -1,30 +1,40 @@
 # resume-contract
 
-**Resume Means Resume: a conformance contract for checkpoint / interrupt /
-resume semantics in workflow persistence layers.**
+When a workflow or an AI agent is paused and later resumed, what may run again? This
+repository tests that question on real frameworks and provides a repair.
 
-Artifact for the paper *Resume Means Resume: A Machine-Checked Conformance
-Contract for Checkpoint, Interrupt, and Resume Semantics in Workflow
-Persistence Layers*.
+It is the artifact for the paper *Resume Means Resume: A Machine-Checked Conformance
+Contract for Checkpoint, Interrupt, and Resume Semantics in Workflow Persistence Layers*
+([arXiv:2608.03836](https://arxiv.org/abs/2608.03836)).
 
-Six properties over the framework resume plane -- PC prefix continuation,
-EO effect exactly-once, FD fork determinism, CV checkpoint validity,
-CO consume-once, RD recovery determinism -- with (i) a machine-checked
-TLA+ model (TLC: reference and liveness configs clean on all six
-invariants; five single-fault configs each yield exactly the targeted
-counterexample; a two-config LangGraph-fork submodel; a consume-count
-companion, `R11_ConsumeCount.tla`; a per-invariant independence matrix;
-and the reference conjunction TLAPS-proved unbounded -- 196 obligations,
-zero failed, receipt under `formal/tla/tlaps/`), (ii) a
-deterministic, LLM-free, timing-free conformance harness spanning
-LangGraph, LlamaIndex Workflows, CrewAI, AutoGen AgentChat, and
-pydantic-graph at pinned releases, plus key-gated live cells, cross-host
-race replication over a networked PostgreSQL server, and a release sweep
-across prior and post-pin framework versions (`results/sweep/`), and (iii) `remit`, the reference resume sequencer /
-effect ledger: a fully discharged Verus suite (35 spec-mode + 18
-exec-mode items, 0 errors; falsifiability certificates under
-`crates/remit/proof/negative/`), with the verified executable recover
-core line-identical to the shipped Rust (`n3_sync_check.sh`, CI-gated).
+The contract has six properties:
+
+| Property | Meaning |
+|---|---|
+| PC | prefix continuation |
+| EO | effect exactly-once |
+| FD | fork determinism |
+| CV | checkpoint validity |
+| CO | consume-once |
+| RD | recovery determinism |
+
+The repository has three parts:
+
+1. **A machine-checked TLA+ model.** In TLC, the reference and liveness configurations are
+   clean on all six invariants. Each of the five single-fault configurations gives exactly
+   the counterexample it targets. There is also a two-configuration LangGraph fork
+   submodel, a consume-count model (`R11_ConsumeCount.tla`) and an independence matrix for
+   each invariant. TLAPS proves the reference conjunction without bounds: 196 obligations,
+   zero failed. The receipt is under `formal/tla/tlaps/`.
+2. **A conformance harness.** It is deterministic and uses no LLM and no timing. It covers
+   LangGraph, LlamaIndex Workflows, CrewAI, AutoGen AgentChat and pydantic-graph at pinned
+   releases. It also has live cells that need API keys, a cross-host race replication over a
+   networked PostgreSQL server, and a sweep across earlier and later framework versions
+   (`results/sweep/`).
+3. **`remit`, the reference resume sequencer and effect ledger.** Its Verus suite is fully
+   discharged: 35 spec-mode and 18 exec-mode items, 0 errors. Falsifiability certificates
+   are under `crates/remit/proof/negative/`. The verified recover core is line-identical to
+   the shipped Rust. CI checks this with `n3_sync_check.sh`.
 
 ## Availability
 
@@ -34,30 +44,33 @@ The repair artifact is published on PyPI:
 pip install remit-contract        # v0.1.2 = current build
 ```
 
-v0.1.0 is the baseline build evaluated in the paper's main matrix; v0.1.2
-adds the opt-in cross-process consumption gate (default off) evaluated in
-the paper's cross-process sections. Prebuilt `abi3` wheel for
-CPython >= 3.9 on x86_64 manylinux2014; source distribution everywhere
-else. Published v0.1.0 artifacts, sha256:
+v0.1.0 is the baseline build evaluated in the paper's main matrix. v0.1.2 adds an optional
+cross-process consumption gate, off by default, which the paper's cross-process sections
+evaluate. There is a prebuilt `abi3` wheel for CPython >= 3.9 on x86_64 manylinux2014.
+Other platforms use the source distribution. Published v0.1.0 artifacts, sha256:
 
 ```
 2aed2cbfc56e1725fbb0ac98a665d23058d518544642309d223759d0746fc58d  wheel
 566aa0b76da674bbf3785084a520458ac56f4578fa27a234131ef74076c9d146  sdist
 ```
 
-Package sources live in `remit-contract/` (its own README documents the
-API, tested pins, and verification chain); release automation in
+The package source is in `remit-contract/`. Its README documents the API, the tested
+versions and the verification chain. Releases are automated in
 `remit-contract/.github/workflows/release.yml`.
 
 ## Single-command audit
 
-`./reproduce.sh` re-derives every headline number from committed data in
-four stages: [1] the TLC verification matrix, [2] the full `matrix.toml`
-conformance plan diffed against committed stable baselines (live-keyed
-probes skip without API keys), [3] the remit invariant/conformance/
-concurrency suites plus the line-identical-core gate, [4] the complete
-Verus proof suite, including the negative certificates, which must fail
-in exactly their expected shape.
+`./reproduce.sh` checks every main number against committed data, in six stages:
+
+1. The TLC verification matrix.
+2. The committed matrix receipts, the IndCheck matrix and the TLAPS receipt.
+3. The full `matrix.toml` conformance plan, compared with committed baselines. Probes that
+   need live models are skipped without API keys.
+4. The remit invariant, conformance and concurrency tests, and the line-identical core gate.
+5. The Verus proofs. If `verus` is not installed, the script says so and skips them.
+6. The negative certificates, which must fail in exactly the expected way.
+
+Use `./reproduce.sh --tlc-only` to skip the Python environments and Rust.
 
 ## Layout
 
@@ -94,55 +107,48 @@ sweep_nonlg.sh             release sweep of the non-LangGraph headline
                            release-date dump into results/sweep/)
 n3_sync_check.sh           byte-level gate: verified exec recover body ==
                            shipped lib.rs body
-reproduce.sh               single-command audit (stages [1]..[4])
+reproduce.sh               single-command audit (stages [1]..[6])
 ```
 
-Design note -- why per-framework env projects instead of one lockfile: the
-study's Threats section requires results tied to exact framework versions,
-and the matrix includes per-version regression sweeps (e.g., langgraph
-1.1.x and 1.2.x are distinct cells). A uv *workspace* forces one shared
-resolution; independent env projects give one pinned resolution per cell.
-The cells are deliberately trivial (framework pins only, no local path
-dependencies): probes import only their framework, and the harness always
-runs from the ROOT env.
+**Why each framework has its own environment.** The paper needs results tied to exact
+framework versions. The matrix also compares versions: for example, langgraph 1.1.x and
+1.2.x are separate cells. A uv *workspace* forces one shared resolution, while separate
+projects give each cell its own pins. The cells contain only framework pins and no local
+path dependencies. Probes import only their framework, and the harness always runs from the
+ROOT environment.
 
 ## Security posture
 
-The environments under `envs/` are frozen measurement instruments: each
-pins the exact framework release a probe campaign measured, and those
-pins are never updated, because the paper's receipts are meaningless
-against any other version. Dependency alerts against `envs/*` lockfiles
-are therefore expected and dismissed with a stated reason; alerts against
-the artifact's own runtime (root manifests, the Rust workspaces, CI
-actions) are fixed promptly -- e.g., the published package's PyO3 was
-bumped to the advisories' patch floor before release. Nothing in this
-repository is a deployable service.
+The environments under `envs/` are frozen on purpose. Each one pins the exact framework
+release that a probe measured. Those pins are never updated, because the paper's receipts
+mean nothing against another version. Dependency alerts on `envs/*` lockfiles are therefore
+expected, and are dismissed with a stated reason.
+
+Alerts against the artifact's own runtime (root manifests, the Rust workspaces, CI actions)
+are fixed promptly. For example, the published package's PyO3 was raised to the patched
+version before release. Nothing in this repository is a deployable service.
 
 ## Prerequisites
 
-* uv >= 0.4 (https://docs.astral.sh/uv/) -- manages Python 3.12 itself;
-  no system Python setup needed
-* Java >= 11 (TLC; `reproduce.sh` fetches `tla2tools.jar` on first run)
-* Rust: `crates/remit` builds on rustc >= 1.75; the published package
-  workspace (`remit-contract/`, lockfile v4) needs rustc >= 1.83 -- on
-  Ubuntu 24.04 both are distribution packages
-  (`apt install rustc-1.83 cargo-1.83`), no rustup required (rustup works
-  too)
-* Verus (optional): stage [4] discharges the proof suite when `verus` is
-  on PATH and states the skip otherwise
+* uv >= 0.4 (https://docs.astral.sh/uv/). It manages Python 3.12 itself, so no system Python
+  setup is needed.
+* Java >= 11 for TLC. `reproduce.sh` fetches `tla2tools.jar` on the first run.
+* Rust. `crates/remit` builds on rustc >= 1.75. The published package workspace
+  (`remit-contract/`, lockfile v4) needs rustc >= 1.83. On Ubuntu 24.04, install it with
+  `apt install rustc-1.83 cargo-1.83`, or use rustup.
+* Verus (optional). Without `verus` on PATH, the proof stage is skipped and the script says so.
 
 ## Step-by-step setup
 
 ```bash
-# anonymized review mirror (download the repository archive and unpack):
-#   https://anonymous.4open.science/r/resume-contract-CD2E
+git clone https://github.com/sajjadanwar0/resume-contract
 cd resume-contract
 
-make setup            # uv sync for the root project and every matrix cell
-make tlc              # TLC matrix: reference/liveness clean, faults targeted
-make rust             # remit invariant + conformance + concurrency suites
-make pilot            # conformance plan vs committed baselines
-./reproduce.sh        # everything at once, gate-style ([1]..[4])
+./reproduce.sh --tlc-only                    # model checking only
+cargo test --workspace                       # remit tests
+uv sync
+uv run python -m conformance.runner --plan matrix.toml   # conformance plan
+./reproduce.sh                               # everything at once
 ```
 
 Run a single probe in its pinned cell:
@@ -156,9 +162,8 @@ uv run --project envs/langgraph python probes/113_p1_langgraph_regressions.py
 1. **Open** the repo root as the project.
 2. **Interpreters** (Settings > Project > Python Interpreter > Add
    Interpreter > *Add Local Interpreter* > **uv**): add one interpreter
-   per uv project you work in -- the repo root plus each `envs/<cell>`
-   you touch. Keep the **root** env as the project default; it owns the
-   harness and dev tooling.
+   for each uv project you work in: the repo root, plus each `envs/<cell>` you touch. Keep the
+   **root** env as the project default, because it owns the harness and the dev tools.
 3. **Sources**: mark `harness/` as a *Sources Root* so `import conformance`
    resolves in the editor.
 4. **Run configurations**: per probe, *Script* = the probe file, *Working
@@ -190,35 +195,52 @@ uv sync --project envs/<framework>
 uv run python -m conformance.runner --plan matrix.toml --update
 ```
 
-Per-version regression sweeps are the same recipe with version-suffixed
-cells (`envs/langgraph-1.1/`), which is precisely why envs are projects.
+To compare versions, use the same steps with the version in the folder name
+(`envs/langgraph-1.1/`).
 
-**Release sweep.** `./sweep_nonlg.sh` re-runs the non-LangGraph headline
-probes across prior and post-pin releases (idempotent per receipt;
-`--versions <pkg>` lists finals; `--summary` re-adjudicates committed
-receipts, salvaging JSON from stdout-polluting frameworks).
+**Release sweep.** `./sweep_nonlg.sh` re-runs the main non-LangGraph probes on earlier and later
+releases. It does not repeat a receipt that exists. `--versions <pkg>` lists the final
+releases. `--summary` judges the committed receipts again, including JSON mixed into other
+framework output.
 
-**Refresh baselines deliberately** (never implicitly): re-run the runner
-with `--update`, review the diff, and commit -- git history holds every
-prior baseline. Baselines are receipts; the audit exists to catch
-upstream drift, which is a finding, not noise.
+**Update baselines on purpose.** Run the runner with `--update`, review the diff, and commit.
+Git history keeps every earlier baseline. The audit exists to catch changes in the
+frameworks, and such a change is a finding.
 
-**Packaged artifact.** `remit-contract/` is the published package
-(PyPI: `remit-contract`); its README covers the API and pins, its
-`VERIFICATION.md` the verification chain, and `PUBLISHING`-style release
-steps run through the committed trusted-publishing workflow.
+**Packaged artifact.** `remit-contract/` is the published package (PyPI: `remit-contract`). Its
+README covers the API and pins, and its `VERIFICATION.md` covers the verification chain.
+Releases run through the committed trusted-publishing workflow.
 
 ## Conventions
 
-American English; ASCII-only in artifacts; complete files (git holds
-history, not filename suffixes); numbered probes/scripts continue from
-the highest committed number; every audit gates on committed baselines;
-probe verdicts are deterministic, LLM-free, and timing-free by
-construction -- if a verdict changes, a package version changed.
+* American English, and ASCII only in artifacts.
+* Files are kept complete. Git holds the history, not filename suffixes.
+* Numbered probes and scripts continue from the highest committed number.
+* Every audit compares against committed baselines.
+* Probe verdicts are deterministic and use no LLM and no timing. If a verdict changes, a
+  package version changed.
 
 ## TLC reproduction note
 
-Invoking TLC directly on the shipped `.cfg` files requires `-deadlock`
-(or `CHECK_DEADLOCK FALSE` in the cfg): the raw R0 run halts at 71/51
-with a benign deadlock before the paper's 87/59 total is reached;
-`reproduce.sh` passes the flag.
+If you call TLC directly on the shipped `.cfg` files, pass `-deadlock` (or set
+`CHECK_DEADLOCK FALSE` in the cfg). Without it, the raw R0 run stops at 71/51 with a harmless
+deadlock before it reaches the paper's total of 87/59. `reproduce.sh` passes the flag.
+
+## Citation
+
+```bibtex
+@misc{khan2026resume,
+  author        = {Khan, Sajjad},
+  title         = {Resume Means Resume: A Machine-Checked Conformance Contract
+                   for Checkpoint, Interrupt, and Resume Semantics in Workflow
+                   Persistence Layers},
+  year          = {2026},
+  eprint        = {2608.03836},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2608.03836}
+}
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
