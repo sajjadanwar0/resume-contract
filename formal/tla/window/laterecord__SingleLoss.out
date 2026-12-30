@@ -1,0 +1,150 @@
+TLC2 Version 2026.04.09.014118 (rev: 389440f)
+Running breadth-first search Model-Checking with fp 91 and seed -5953051767145491379 with 1 worker on 16 cores with 6741MB heap and 64MB offheap memory [pid: 713395] (Linux 7.0.0-56-generic amd64, Ubuntu 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/neo/RustroverProjects/resume-contract/formal/tla/ResumeContractWindow.tla
+Parsing file /tmp/tlc-875074310490393820/Naturals.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-875074310490393820/Sequences.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-875074310490393820/_TLCTrace.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-875074310490393820/TLC.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-875074310490393820/TLCExt.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-875074310490393820/FiniteSets.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-875074310490393820/Integers.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ResumeContractWindow
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ResumeContractWindow
+Starting... (2026-12-30 11:19:03)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-30 11:19:03.
+Error: Invariant SingleLoss is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ strayFires = 0
+/\ multiLoss = FALSE
+/\ ignore = FALSE
+/\ consumedVal = NoVal
+/\ staleSucc = FALSE
+/\ pc = 1
+/\ forkVals = <<>>
+/\ ckpts = <<>>
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ lost = <<0, 0, 0>>
+/\ forkOuts = <<>>
+/\ waiting = FALSE
+/\ started = 0
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<0, 0, 0>>
+
+State 2: <Fire line 125, col 3 to line 139, col 39 of module ResumeContractWindow>
+/\ strayFires = 0
+/\ multiLoss = FALSE
+/\ ignore = FALSE
+/\ consumedVal = NoVal
+/\ staleSucc = FALSE
+/\ pc = 2
+/\ forkVals = <<>>
+/\ ckpts = <<>>
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ lost = <<0, 0, 0>>
+/\ forkOuts = <<>>
+/\ waiting = FALSE
+/\ started = 0
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 0, 0>>
+
+State 3: <EmitInterrupt line 167, col 3 to line 174, col 76 of module ResumeContractWindow>
+/\ strayFires = 0
+/\ multiLoss = FALSE
+/\ ignore = FALSE
+/\ consumedVal = NoVal
+/\ staleSucc = FALSE
+/\ pc = 2
+/\ forkVals = <<>>
+/\ ckpts = <<>>
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ lost = <<0, 0, 0>>
+/\ forkOuts = <<>>
+/\ waiting = TRUE
+/\ started = 0
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 0, 0>>
+
+State 4: <Consume(va) line 179, col 3 to line 187, col 50 of module ResumeContractWindow>
+/\ strayFires = 0
+/\ multiLoss = FALSE
+/\ ignore = FALSE
+/\ consumedVal = va
+/\ staleSucc = FALSE
+/\ pc = 2
+/\ forkVals = <<va>>
+/\ ckpts = <<>>
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ lost = <<0, 0, 0>>
+/\ forkOuts = <<<<va>>>>
+/\ waiting = FALSE
+/\ started = 0
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 0, 0>>
+
+State 5: <Fire line 125, col 3 to line 139, col 39 of module ResumeContractWindow>
+/\ strayFires = 0
+/\ multiLoss = FALSE
+/\ ignore = FALSE
+/\ consumedVal = va
+/\ staleSucc = FALSE
+/\ pc = 3
+/\ forkVals = <<va>>
+/\ ckpts = <<>>
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ lost = <<0, 0, 0>>
+/\ forkOuts = <<<<va>>>>
+/\ waiting = FALSE
+/\ started = 0
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 1, 0>>
+
+State 6: <Crash line 209, col 3 to line 262, col 76 of module ResumeContractWindow>
+/\ strayFires = 0
+/\ multiLoss = TRUE
+/\ ignore = FALSE
+/\ consumedVal = va
+/\ staleSucc = FALSE
+/\ pc = 1
+/\ forkVals = <<va>>
+/\ ckpts = <<>>
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ extraResumes = 0
+/\ crashes = 1
+/\ lost = <<1, 1, 0>>
+/\ forkOuts = <<<<va>>>>
+/\ waiting = FALSE
+/\ started = 0
+/\ recHist = <<[dur |-> <<FALSE, FALSE, FALSE>>, st |-> 0, dec |-> "skip"]>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 1, 0>>
+
+72 states generated, 53 distinct states found, 30 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 00s at (2026-12-30 11:19:03)
+Trace exploration spec path: /home/neo/RustroverProjects/resume-contract/formal/tla/ResumeContractWindow_TTrace_1798611543.tla

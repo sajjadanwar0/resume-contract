@@ -1,0 +1,878 @@
+{
+ "utc": "2026-12-30T06:19:24Z",
+ "module": "ResumeContractWindow.tla",
+ "module_sha256": "3154da4ae2788587245bbe886286128b5643a8ecc2a427ebfda0ac5243f8d830",
+ "tlc": "2026.04.09.014118 (rev: 389440f)",
+ "invocation": "tlc2.TLC -deadlock -config <cfg> -workers 1 ResumeContractWindow.tla",
+ "base_constants": {
+  "NTasks": "3",
+  "IP": "2",
+  "Values": "{va, vb}",
+  "NoVal": "NoVal",
+  "MaxResumes": "2",
+  "MaxCrashes": "2",
+  "MaxExtraResumes": "1",
+  "FaultReplay": "FALSE",
+  "FaultForkIgnore": "FALSE",
+  "FaultInvalidPersist": "FALSE",
+  "FaultNondetRecovery": "FALSE",
+  "FaultDoubleConsume": "FALSE",
+  "FaultPrefixReplay": "FALSE",
+  "FaultLateRecord": "FALSE",
+  "PolicySkipStarted": "FALSE"
+ },
+ "configurations": {
+  "reference": {},
+  "replay": {
+   "FaultReplay": "TRUE"
+  },
+  "forkignore": {
+   "FaultForkIgnore": "TRUE"
+  },
+  "invalidpersist": {
+   "FaultInvalidPersist": "TRUE"
+  },
+  "nondetrecovery": {
+   "FaultNondetRecovery": "TRUE"
+  },
+  "doubleconsume": {
+   "FaultDoubleConsume": "TRUE"
+  },
+  "prefixreplay": {
+   "FaultPrefixReplay": "TRUE"
+  },
+  "laterecord": {
+   "FaultLateRecord": "TRUE"
+  },
+  "skipstarted": {
+   "PolicySkipStarted": "TRUE"
+  }
+ },
+ "invariants": [
+  "EffectWindowBound",
+  "DurableBeforeSuccessor",
+  "SingleLoss",
+  "PrefixClosed",
+  "NoStaleSuccessor",
+  "PrefixConsistency",
+  "ForkDeterminism",
+  "CheckpointValidity",
+  "StrayInert",
+  "RecoveryDeterminism",
+  "NoLostEffect"
+ ],
+ "expected_violations": {
+  "reference": [],
+  "replay": [
+   "EffectWindowBound",
+   "PrefixConsistency"
+  ],
+  "forkignore": [
+   "ForkDeterminism"
+  ],
+  "invalidpersist": [
+   "CheckpointValidity"
+  ],
+  "nondetrecovery": [
+   "EffectWindowBound",
+   "PrefixConsistency",
+   "RecoveryDeterminism"
+  ],
+  "doubleconsume": [
+   "EffectWindowBound",
+   "StrayInert"
+  ],
+  "prefixreplay": [
+   "EffectWindowBound",
+   "PrefixConsistency"
+  ],
+  "laterecord": [
+   "DurableBeforeSuccessor",
+   "SingleLoss",
+   "PrefixClosed",
+   "NoStaleSuccessor"
+  ],
+  "skipstarted": [
+   "NoLostEffect"
+  ]
+ },
+ "matrix": {
+  "reference": {
+   "EffectWindowBound": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   }
+  },
+  "replay": {
+   "EffectWindowBound": {
+    "verdict": "violated",
+    "states_generated": 20,
+    "states_distinct": 16,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "violated",
+    "states_generated": 20,
+    "states_distinct": 16,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 3415,
+    "states_distinct": 1695,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   }
+  },
+  "forkignore": {
+   "EffectWindowBound": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "ForkDeterminism": {
+    "verdict": "violated",
+    "states_generated": 27,
+    "states_distinct": 26,
+    "graph_depth": 6,
+    "counterexample_depth": 6
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   }
+  },
+  "invalidpersist": {
+   "EffectWindowBound": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "violated",
+    "states_generated": 174,
+    "states_distinct": 131,
+    "graph_depth": 9,
+    "counterexample_depth": 9
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   }
+  },
+  "nondetrecovery": {
+   "EffectWindowBound": {
+    "verdict": "violated",
+    "states_generated": 21,
+    "states_distinct": 20,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "violated",
+    "states_generated": 21,
+    "states_distinct": 20,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "violated",
+    "states_generated": 20,
+    "states_distinct": 19,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 7085,
+    "states_distinct": 3606,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   }
+  },
+  "doubleconsume": {
+   "EffectWindowBound": {
+    "verdict": "violated",
+    "states_generated": 178,
+    "states_distinct": 135,
+    "graph_depth": 9,
+    "counterexample_depth": 9
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "violated",
+    "states_generated": 178,
+    "states_distinct": 135,
+    "graph_depth": 9,
+    "counterexample_depth": 9
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 2015,
+    "states_distinct": 1094,
+    "graph_depth": 15,
+    "counterexample_depth": null
+   }
+  },
+  "prefixreplay": {
+   "EffectWindowBound": {
+    "verdict": "violated",
+    "states_generated": 20,
+    "states_distinct": 16,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "violated",
+    "states_generated": 20,
+    "states_distinct": 16,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 3227,
+    "states_distinct": 1593,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   }
+  },
+  "laterecord": {
+   "EffectWindowBound": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "violated",
+    "states_generated": 30,
+    "states_distinct": 22,
+    "graph_depth": 5,
+    "counterexample_depth": 5
+   },
+   "SingleLoss": {
+    "verdict": "violated",
+    "states_generated": 72,
+    "states_distinct": 53,
+    "graph_depth": 6,
+    "counterexample_depth": 6
+   },
+   "PrefixClosed": {
+    "verdict": "violated",
+    "states_generated": 69,
+    "states_distinct": 50,
+    "graph_depth": 6,
+    "counterexample_depth": 6
+   },
+   "NoStaleSuccessor": {
+    "verdict": "violated",
+    "states_generated": 419,
+    "states_distinct": 238,
+    "graph_depth": 8,
+    "counterexample_depth": 8
+   },
+   "PrefixConsistency": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "holds",
+    "states_generated": 27665,
+    "states_distinct": 11948,
+    "graph_depth": 19,
+    "counterexample_depth": null
+   }
+  },
+  "skipstarted": {
+   "EffectWindowBound": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "DurableBeforeSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "SingleLoss": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "PrefixClosed": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "NoStaleSuccessor": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "PrefixConsistency": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "ForkDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "CheckpointValidity": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "StrayInert": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "RecoveryDeterminism": {
+    "verdict": "holds",
+    "states_generated": 2723,
+    "states_distinct": 1521,
+    "graph_depth": 16,
+    "counterexample_depth": null
+   },
+   "NoLostEffect": {
+    "verdict": "violated",
+    "states_generated": 303,
+    "states_distinct": 221,
+    "graph_depth": 9,
+    "counterexample_depth": 9
+   }
+  }
+ },
+ "extra": {
+  "reference_liveness": {
+   "verdict": "holds",
+   "states_generated": 2015,
+   "states_distinct": 1094,
+   "graph_depth": 15,
+   "counterexample_depth": null,
+   "kind": "property",
+   "target": "EventuallyCompletes",
+   "expected": "holds"
+  },
+  "reference_classical_eo": {
+   "verdict": "violated",
+   "states_generated": 10,
+   "states_distinct": 10,
+   "graph_depth": 4,
+   "counterexample_depth": 4,
+   "kind": "invariant",
+   "target": "EffectAtMostOnce",
+   "expected": "violated"
+  },
+  "skipstarted_classical_eo": {
+   "verdict": "holds",
+   "states_generated": 2723,
+   "states_distinct": 1521,
+   "graph_depth": 16,
+   "counterexample_depth": null,
+   "kind": "invariant",
+   "target": "EffectAtMostOnce",
+   "expected": "holds"
+  },
+  "witness_intent_unfired": {
+   "verdict": "violated",
+   "states_generated": 2,
+   "states_distinct": 2,
+   "graph_depth": 2,
+   "counterexample_depth": 2,
+   "kind": "invariant",
+   "target": "NoIntentUnfired",
+   "expected": "violated"
+  },
+  "witness_intent_fired": {
+   "verdict": "violated",
+   "states_generated": 4,
+   "states_distinct": 4,
+   "graph_depth": 3,
+   "counterexample_depth": 3,
+   "kind": "invariant",
+   "target": "NoIntentFired",
+   "expected": "violated"
+  },
+  "reference_scale": {
+   "verdict": "holds",
+   "states_generated": 97554,
+   "states_distinct": 48306,
+   "graph_depth": 24,
+   "counterexample_depth": null,
+   "kind": "invariant",
+   "target": "ALL",
+   "expected": "holds"
+  }
+ },
+ "cells": 99,
+ "asserted": true,
+ "mismatches": [],
+ "duration_seconds": 77
+}

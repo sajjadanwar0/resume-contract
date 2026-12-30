@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-30T10:58:20Z",
+  "tlapm_version": "fd3988f",
+  "z3_version": "Z3 version 4.8.9 - 64 bit",
+  "obligations_proved": 378,
+  "obligations_failed": 0,
+  "duration_seconds": 29,
+  "stress_time_limit_factor": 0.1,
+  "stress_obligations_proved": 378,
+  "host": "Linux x86_64",
+  "spec_sha256": "3154da4ae2788587245bbe886286128b5643a8ecc2a427ebfda0ac5243f8d830",
+  "proofs_sha256": "3eaa6d210eca67cca91f6f8e96d7f80740d1bba493d5359550d31312c87206dc",
+  "theorems": ["Initiation", "Consecution", "Sufficiency", "RefSafety",
+               "OnceWithoutWindowCrashHolds", "WindowBound"],
+  "scope": "reference configuration (all seven fault constants and PolicySkipStarted FALSE)"
+}
