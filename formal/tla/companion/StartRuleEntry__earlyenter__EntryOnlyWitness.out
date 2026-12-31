@@ -1,0 +1,75 @@
+TLC2 Version 2026.04.09.014118 (rev: 389440f)
+Running breadth-first search Model-Checking with fp 31 and seed 1817640770446994358 with 1 worker on 16 cores with 6741MB heap and 64MB offheap memory [pid: 144776] (Linux 7.0.0-56-generic amd64, Ubuntu 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/neo/RustroverProjects/resume-contract/formal/tla/StartRuleEntry.tla
+Parsing file /tmp/tlc-7530056385395314897/Naturals.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-7530056385395314897/_TLCTrace.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-7530056385395314897/TLC.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-7530056385395314897/TLCExt.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-7530056385395314897/Sequences.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-7530056385395314897/FiniteSets.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-7530056385395314897/Integers.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module StartRuleEntry
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module StartRuleEntry
+Starting... (2026-12-31 09:39:51)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 09:39:51.
+Error: Invariant EntryOnlyWitness is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ returned = {}
+/\ effects = <<0, 0, 0>>
+/\ crashes = 0
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ entered = {}
+/\ cur = 1
+/\ stage = "ready"
+
+State 2: <Enter line 69, col 3 to line 76, col 57 of module StartRuleEntry>
+/\ returned = {}
+/\ effects = <<0, 0, 0>>
+/\ crashes = 0
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ entered = {1}
+/\ cur = 1
+/\ stage = "entered"
+
+State 3: <Fire line 79, col 3 to line 82, col 57 of module StartRuleEntry>
+/\ returned = {}
+/\ effects = <<1, 0, 0>>
+/\ crashes = 0
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ entered = {1}
+/\ cur = 1
+/\ stage = "fired"
+
+State 4: <Return line 86, col 3 to line 90, col 51 of module StartRuleEntry>
+/\ returned = {1}
+/\ effects = <<1, 0, 0>>
+/\ crashes = 0
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ entered = {1}
+/\ cur = 2
+/\ stage = "ready"
+
+State 5: <Enter line 69, col 3 to line 76, col 57 of module StartRuleEntry>
+/\ returned = {1}
+/\ effects = <<1, 0, 0>>
+/\ crashes = 0
+/\ rec = <<FALSE, FALSE, FALSE>>
+/\ entered = {1, 2}
+/\ cur = 2
+/\ stage = "entered"
+
+15 states generated, 13 distinct states found, 4 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 00s at (2026-12-31 09:39:51)
+Trace exploration spec path: ./StartRuleEntry_TTrace_1798691991.tla

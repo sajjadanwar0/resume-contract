@@ -1,0 +1,311 @@
+{
+ "utc": "2026-12-31T04:39:51Z",
+ "tlc_version": "TLC2 Version 2026.04.09.014118 (rev: 389440f)",
+ "invocation": "tlc2.TLC -deadlock -config <cfg> -workers 1 <Module>.tla",
+ "runs": 31,
+ "cells_matching_expected_footprint": 31,
+ "duration_seconds": 18,
+ "module_sha256": {
+  "ResumeContract": "5be28b15106f8f790c1d38431fb71a44cb0a5990fe177e580f3f3b029f8a0efe",
+  "ResumeContractStray": "a0d884412467d83c2f33db19a8c2c01347cc1af4fc23bb8fe398d076f6fd7ac6",
+  "StartRuleEntry": "82cb9d8c9a719366d657b3a3fee33708ebed735e29cd1abec4bd9b8f876e73c2"
+ },
+ "footprint": {
+  "ResumeContractStray/reference": [],
+  "ResumeContractStray/doubleconsume": [
+   "ConsumeOnce",
+   "EffectExactlyOnce",
+   "StrayInert"
+  ],
+  "ResumeContractStray/strayadvance": [
+   "StrayInert"
+  ],
+  "StartRuleEntry/reference": [],
+  "StartRuleEntry/earlyenter": [
+   "EffectRule",
+   "EntryOnlyWitness",
+   "EntryRule"
+  ]
+ },
+ "cells": [
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "EffectExactlyOnce",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "PrefixConsistency",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "ForkDeterminism",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "CheckpointValidity",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "ConsumeOnce",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "RecoveryDeterminism",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "reference",
+   "invariant": "StrayInert",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 141,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "EffectExactlyOnce",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 22,
+   "distinct_states": 22
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "PrefixConsistency",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 153,
+   "distinct_states": 95
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "ForkDeterminism",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 153,
+   "distinct_states": 95
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "CheckpointValidity",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 153,
+   "distinct_states": 95
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "ConsumeOnce",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 22,
+   "distinct_states": 22
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "RecoveryDeterminism",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 153,
+   "distinct_states": 95
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "doubleconsume",
+   "invariant": "StrayInert",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 22,
+   "distinct_states": 22
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "EffectExactlyOnce",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 117,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "PrefixConsistency",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 117,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "ForkDeterminism",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 117,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "CheckpointValidity",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 117,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "ConsumeOnce",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 117,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "RecoveryDeterminism",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 117,
+   "distinct_states": 77
+  },
+  {
+   "module": "ResumeContractStray",
+   "row": "strayadvance",
+   "invariant": "StrayInert",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 12,
+   "distinct_states": 12
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "reference",
+   "invariant": "EntryRule",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 190,
+   "distinct_states": 148
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "reference",
+   "invariant": "EffectRule",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 190,
+   "distinct_states": 148
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "reference",
+   "invariant": "Link",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 190,
+   "distinct_states": 148
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "reference",
+   "invariant": "EntryGivesEffect",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 190,
+   "distinct_states": 148
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "reference",
+   "invariant": "EntryOnlyWitness",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 190,
+   "distinct_states": 148
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "earlyenter",
+   "invariant": "EntryRule",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 15,
+   "distinct_states": 13
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "earlyenter",
+   "invariant": "EffectRule",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 24,
+   "distinct_states": 19
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "earlyenter",
+   "invariant": "Link",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 1757,
+   "distinct_states": 949
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "earlyenter",
+   "invariant": "EntryGivesEffect",
+   "verdict": "holds",
+   "expected": "holds",
+   "states_generated": 1757,
+   "distinct_states": 949
+  },
+  {
+   "module": "StartRuleEntry",
+   "row": "earlyenter",
+   "invariant": "EntryOnlyWitness",
+   "verdict": "violated",
+   "expected": "violated",
+   "states_generated": 15,
+   "distinct_states": 13
+  }
+ ]
+}

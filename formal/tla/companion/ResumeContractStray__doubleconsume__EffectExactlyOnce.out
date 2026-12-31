@@ -1,0 +1,127 @@
+TLC2 Version 2026.04.09.014118 (rev: 389440f)
+Running breadth-first search Model-Checking with fp 18 and seed 4102934865725633003 with 1 worker on 16 cores with 6741MB heap and 64MB offheap memory [pid: 142292] (Linux 7.0.0-56-generic amd64, Ubuntu 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/neo/RustroverProjects/resume-contract/formal/tla/ResumeContractStray.tla
+Parsing file /home/neo/RustroverProjects/resume-contract/formal/tla/ResumeContract.tla
+Parsing file /tmp/tlc-17347115868863989747/_TLCTrace.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-17347115868863989747/Naturals.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-17347115868863989747/Sequences.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-17347115868863989747/TLC.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-17347115868863989747/TLCExt.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-17347115868863989747/FiniteSets.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-17347115868863989747/Integers.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module ResumeContract
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module ResumeContractStray
+Linting of module ResumeContract
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module ResumeContractStray
+Starting... (2026-12-31 09:39:38)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-31 09:39:38.
+Error: Invariant EffectExactlyOnce is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ strayFires = 0
+/\ frontier = 0
+/\ consumedVal = NoVal
+/\ pc = 1
+/\ forkVals = <<>>
+/\ ckpts = <<>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ forkOuts = <<>>
+/\ waiting = FALSE
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<0, 0, 0>>
+
+State 2: <NextS line 64, col 7 to line 64, col 38 of module ResumeContractStray>
+/\ strayFires = 0
+/\ frontier = 1
+/\ consumedVal = NoVal
+/\ pc = 2
+/\ forkVals = <<>>
+/\ ckpts = <<[idx |-> 1, valid |-> TRUE]>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ forkOuts = <<>>
+/\ waiting = FALSE
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 0, 0>>
+
+State 3: <NextS line 65, col 7 to line 65, col 43 of module ResumeContractStray>
+/\ strayFires = 0
+/\ frontier = 1
+/\ consumedVal = NoVal
+/\ pc = 2
+/\ forkVals = <<>>
+/\ ckpts = <<[idx |-> 1, valid |-> TRUE]>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ forkOuts = <<>>
+/\ waiting = TRUE
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 0, 0>>
+
+State 4: <NextS line 66, col 25 to line 66, col 58 of module ResumeContractStray>
+/\ strayFires = 0
+/\ frontier = 2
+/\ consumedVal = va
+/\ pc = 3
+/\ forkVals = <<va>>
+/\ ckpts = <<[idx |-> 1, valid |-> TRUE], [idx |-> 2, valid |-> TRUE]>>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ forkOuts = <<<<va>>>>
+/\ waiting = FALSE
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 1, 0>>
+
+State 5: <NextS line 64, col 7 to line 64, col 38 of module ResumeContractStray>
+/\ strayFires = 0
+/\ frontier = 3
+/\ consumedVal = va
+/\ pc = 4
+/\ forkVals = <<va>>
+/\ ckpts = << [idx |-> 1, valid |-> TRUE],
+   [idx |-> 2, valid |-> TRUE],
+   [idx |-> 3, valid |-> TRUE] >>
+/\ extraResumes = 0
+/\ crashes = 0
+/\ forkOuts = <<<<va>>>>
+/\ waiting = FALSE
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 1, 1>>
+
+State 6: <ExtraResumeS line 60, col 3 to line 61, col 76 of module ResumeContractStray>
+/\ strayFires = 1
+/\ frontier = 3
+/\ consumedVal = va
+/\ pc = 4
+/\ forkVals = <<va>>
+/\ ckpts = << [idx |-> 1, valid |-> TRUE],
+   [idx |-> 2, valid |-> TRUE],
+   [idx |-> 3, valid |-> TRUE] >>
+/\ extraResumes = 1
+/\ crashes = 0
+/\ forkOuts = <<<<va>>>>
+/\ waiting = FALSE
+/\ recHist = <<>>
+/\ pcRegress = FALSE
+/\ effects = <<1, 2, 1>>
+
+22 states generated, 22 distinct states found, 13 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 00s at (2026-12-31 09:39:38)
+Trace exploration spec path: ./ResumeContractStray_TTrace_1798691977.tla
