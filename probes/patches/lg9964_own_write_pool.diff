@@ -1,0 +1,308 @@
+From LangGraph issue 9964, comment 8231667066, posted by vasilisnasopoulos on 30 December 2026:
+https://github.com/langchain-ai/langgraph/issues/9964#issuecomment-8231667066
+The text below the next line is that comment's patch against langgraph 1.3.6, unchanged.
+LangGraph is MIT licensed (Copyright (c) 2024 LangChain, Inc.). Used by probes/185_p21_own_write_pool.py.
+
+diff --git a/libs/langgraph/langgraph/pregel/_executor.py b/libs/langgraph/langgraph/pregel/_executor.py
+index 41538e8..cf37f22 100644
+--- a/libs/langgraph/langgraph/pregel/_executor.py
++++ b/libs/langgraph/langgraph/pregel/_executor.py
+@@ -34,6 +34,7 @@ class Submit(Protocol[P, T]):
+         __cancel_on_exit__: bool = False,
+         __reraise_on_exit__: bool = True,
+         __next_tick__: bool = False,
++        __writer__: bool = False,
+         **kwargs: P.kwargs,
+     ) -> concurrent.futures.Future[T]: ...
+ 
+@@ -55,7 +56,11 @@ class BackgroundExecutor(AbstractContextManager):
+ 
+     def __init__(self, config: RunnableConfig) -> None:
+         self.stack = ExitStack()
++        self.config = config
+         self.executor = self.stack.enter_context(get_executor_for_config(config))
++        # checkpoint writes that a task's result waits on (durability="sync") run
++        # in their own pool, so they never queue behind tasks that are blocked
++        self.writer: concurrent.futures.ThreadPoolExecutor | None = None
+         # mapping of Future to (__cancel_on_exit__, __reraise_on_exit__) flags
+         self.tasks: dict[concurrent.futures.Future, tuple[bool, bool]] = {}
+ 
+@@ -67,9 +72,22 @@ class BackgroundExecutor(AbstractContextManager):
+         __cancel_on_exit__: bool = False,  # for sync, can cancel only if not started
+         __reraise_on_exit__: bool = True,
+         __next_tick__: bool = False,
++        __writer__: bool = False,
+         **kwargs: P.kwargs,
+     ) -> concurrent.futures.Future[T]:
+         ctx = copy_context()
++        if __writer__:
++            if self.writer is None:
++                self.writer = self.stack.enter_context(
++                    concurrent.futures.ThreadPoolExecutor(
++                        max_workers=self.config.get("max_concurrency"),
++                        thread_name_prefix="langgraph-sync-writes",
++                    )
++                )
++            task = self.writer.submit(ctx.run, fn, *args, **kwargs)
++            self.tasks[task] = (__cancel_on_exit__, __reraise_on_exit__)
++            task.add_done_callback(self.done)
++            return task
+         if __next_tick__:
+             task = cast(
+                 concurrent.futures.Future[T],
+@@ -155,6 +173,7 @@ class AsyncBackgroundExecutor(AbstractAsyncContextManager):
+         __cancel_on_exit__: bool = False,
+         __reraise_on_exit__: bool = True,
+         __next_tick__: bool = False,  # noop in async (always True)
++        __writer__: bool = False,  # noop in async
+         **kwargs: P.kwargs,
+     ) -> asyncio.Future[T]:
+         coro = cast(Coroutine[None, None, T], fn(*args, **kwargs))
+diff --git a/libs/langgraph/langgraph/pregel/_loop.py b/libs/langgraph/langgraph/pregel/_loop.py
+index 426258c..225ef54 100644
+--- a/libs/langgraph/langgraph/pregel/_loop.py
++++ b/libs/langgraph/langgraph/pregel/_loop.py
+@@ -491,10 +491,15 @@ class PregelLoop:
+ 
+     def put_writes(
+         self, task_id: str, writes: WritesT, *, cached: bool = False
+-    ) -> None:
+-        """Put writes for a task, to be read by the next tick."""
++    ) -> concurrent.futures.Future | None:
++        """Put writes for a task, to be read by the next tick.
++
++        Under durability="sync" with a sync checkpointer, returns the future of
++        the checkpointer write, so the caller can hand the task's result on only
++        once it is durable (without blocking a pool thread on it)."""
++        sync_write_fut: concurrent.futures.Future | None = None
+         if not writes:
+-            return
++            return None
+         self._written_task_ids.add(task_id)
+         # deduplicate writes to special channels, last write wins
+         if all(w[0] in WRITES_IDX_MAP for w in writes):
+@@ -551,6 +556,9 @@ class PregelLoop:
+                     CONFIG_KEY_CHECKPOINT_ID: self.checkpoint["id"],
+                 },
+             )
++            sync_writes = self.durability == "sync" and not (
++                asyncio.iscoroutinefunction(self.checkpointer_put_writes)
++            )
+             if self.checkpointer_put_writes_accepts_task_path:
+                 if hasattr(self, "tasks"):
+                     task = self.tasks.get(task_id)
+@@ -562,6 +570,7 @@ class PregelLoop:
+                     writes_to_save,
+                     task_id,
+                     task_path_str(task.path) if task else "",
++                    __writer__=sync_writes,
+                 )
+             else:
+                 fut = self.submit(
+@@ -569,7 +578,10 @@ class PregelLoop:
+                     config,
+                     writes_to_save,
+                     task_id,
++                    __writer__=sync_writes,
+                 )
++            if sync_writes and isinstance(fut, concurrent.futures.Future):
++                sync_write_fut = fut
+             if self._delta_write_futs is not None and any(
+                 isinstance(self.specs.get(c), DeltaChannel) for c, _ in writes_to_save
+             ):
+@@ -584,6 +596,7 @@ class PregelLoop:
+         # output writes
+         if hasattr(self, "tasks"):
+             self.output_writes(task_id, writes, cached=cached)
++        return sync_write_fut
+ 
+     def _put_pending_writes(self) -> None:
+         if self.checkpointer_put_writes is None:
+@@ -1883,12 +1896,12 @@ class SyncPregelLoop(PregelLoop, AbstractContextManager):
+         self, task_id: str, writes: WritesT, *, cached: bool = False
+     ) -> None:
+         """Put writes for a task, to be read by the next tick."""
+-        super().put_writes(task_id, writes, cached=cached)
++        sync_write_fut = super().put_writes(task_id, writes, cached=cached)
+         if cached or not writes or self.cache is None or not hasattr(self, "tasks"):
+-            return
++            return sync_write_fut
+         task = self.tasks.get(task_id)
+         if task is None or task.cache_key is None or not _cacheable(writes):
+-            return
++            return sync_write_fut
+         self.submit(
+             self.cache.set,
+             {
+@@ -1898,6 +1911,7 @@ class SyncPregelLoop(PregelLoop, AbstractContextManager):
+                 )
+             },
+         )
++        return sync_write_fut
+ 
+     # context manager
+ 
+diff --git a/libs/langgraph/langgraph/pregel/_runner.py b/libs/langgraph/langgraph/pregel/_runner.py
+index 8e83cee..940ff7e 100644
+--- a/libs/langgraph/langgraph/pregel/_runner.py
++++ b/libs/langgraph/langgraph/pregel/_runner.py
+@@ -175,6 +175,9 @@ class PregelRunner:
+         # These ids are consulted by stop/panic checks to avoid re-raising handled
+         # exceptions via the normal fatal path in the same run.
+         self._handled_exception_ids: set[int] = set()
++        # durability="sync": checkpointer write futures of finished tasks, by task id.
++        # _call resolves a task's result for its caller only once this is done.
++        self._sync_write_futs: dict[str, concurrent.futures.Future] = {}
+ 
+     def _should_route_to_error_handler(self, task: PregelExecutableTask) -> bool:
+         if task.name in self.error_handler_nodes:
+@@ -223,6 +226,7 @@ class PregelRunner:
+                             futures=weakref.ref(futures),
+                             schedule_task=schedule_task,
+                             submit=self.submit,
++                            sync_write_futs=self._sync_write_futs,
+                         ),
+                     },
+                 )
+@@ -280,6 +284,7 @@ class PregelRunner:
+                         futures=weakref.ref(futures),
+                         schedule_task=schedule_task,
+                         submit=self.submit,
++                        sync_write_futs=self._sync_write_futs,
+                     ),
+                 },
+                 __reraise_on_exit__=reraise,
+@@ -327,6 +332,7 @@ class PregelRunner:
+                                         futures=weakref.ref(futures),
+                                         schedule_task=schedule_task,
+                                         submit=self.submit,
++                                        sync_write_futs=self._sync_write_futs,
+                                     ),
+                                 },
+                                 __reraise_on_exit__=reraise,
+@@ -594,7 +600,9 @@ class PregelRunner:
+             # for cancelled tasks, also save error in task,
+             # so loop can finish super-step
+             task.writes.append((ERROR, exception))
+-            self.put_writes()(task.id, task.writes)  # type: ignore[misc]
++            self._track_sync_write(
++                task, self.put_writes()(task.id, task.writes)  # type: ignore[misc]
++            )
+         elif exception:
+             if isinstance(exception, GraphInterrupt):
+                 # save interrupt to checkpointer
+@@ -602,7 +610,9 @@ class PregelRunner:
+                     writes = [(INTERRUPT, exception.args[0])]
+                     if resumes := [w for w in task.writes if w[0] == RESUME]:
+                         writes.extend(resumes)
+-                    self.put_writes()(task.id, writes)  # type: ignore[misc]
++                    self._track_sync_write(
++                        task, self.put_writes()(task.id, writes)  # type: ignore[misc]
++                    )
+             elif isinstance(exception, GraphBubbleUp):
+                 # exception will be raised in _panic_or_proceed
+                 pass
+@@ -614,7 +624,9 @@ class PregelRunner:
+                 ):
+                     task.writes.append((ERROR_SOURCE_NODE, task.name))
+                     self._handled_exception_ids.add(id(exception))
+-                self.put_writes()(task.id, task.writes)  # type: ignore[misc]
++                self._track_sync_write(
++                    task, self.put_writes()(task.id, task.writes)  # type: ignore[misc]
++                )
+         else:
+             if self.node_finished and (
+                 task.config is None or TAG_HIDDEN not in task.config.get("tags", [])
+@@ -625,7 +637,20 @@ class PregelRunner:
+                 # (see `langgraph.pregel._task_status`)
+                 task.writes.append((NO_WRITES, None))
+             # save task writes to checkpointer
+-            self.put_writes()(task.id, task.writes)  # type: ignore[misc]
++            self._track_sync_write(
++                task, self.put_writes()(task.id, task.writes)  # type: ignore[misc]
++            )
++
++    def _track_sync_write(
++        self, task: PregelExecutableTask, fut: concurrent.futures.Future | None
++    ) -> None:
++        if fut is None or fut.done():
++            return
++        futs = self._sync_write_futs
++        futs[task.id] = fut
++        fut.add_done_callback(
++            lambda f, tid=task.id: futs.pop(tid, None) if futs.get(tid) is f else None
++        )
+ 
+ 
+ def _should_stop_others(
+@@ -743,6 +768,7 @@ def _call(
+         [PregelExecutableTask, int, Call | None], PregelExecutableTask | None
+     ],
+     submit: weakref.ref[Submit],
++    sync_write_futs: dict[str, concurrent.futures.Future] | None = None,
+ ) -> concurrent.futures.Future[Any]:
+     if inspect.iscoroutinefunction(func):
+         raise RuntimeError("In an sync context async tasks cannot be called")
+@@ -801,6 +827,7 @@ def _call(
+                         callbacks=callbacks,
+                         schedule_task=schedule_task,
+                         submit=submit,
++                        sync_write_futs=sync_write_futs,
+                     ),
+                 },
+                 __reraise_on_exit__=False,
+@@ -813,9 +840,51 @@ def _call(
+             SKIP_RERAISE_SET.add(fut)
+             futures()[fut] = next_task  # type: ignore[index]
+     fut = cast(asyncio.Future | concurrent.futures.Future, fut)
+-    # return a chained future to ensure commit() callback is called
+-    # before the returned future is resolved, to ensure stream order etc
+-    return chain_future(fut, concurrent.futures.Future())
++    if sync_write_futs is None or next_task is None:
++        # return a chained future to ensure commit() callback is called
++        # before the returned future is resolved, to ensure stream order etc
++        return chain_future(fut, concurrent.futures.Future())
++    return _chain_after_sync_write(fut, next_task.id, sync_write_futs)
++
++
++def _chain_after_sync_write(
++    fut: concurrent.futures.Future,
++    task_id: str,
++    sync_write_futs: dict[str, concurrent.futures.Future],
++) -> concurrent.futures.Future:
++    """durability="sync": resolve the caller's future only once the task's writes
++    are durable. Done with callbacks, so no thread waits on the write (a thread
++    of the shared pool that waited could block the write queued behind it)."""
++    out: concurrent.futures.Future = concurrent.futures.Future()
++
++    def copy(f: concurrent.futures.Future, w: concurrent.futures.Future | None) -> None:
++        if out.done():
++            return
++        if f.cancelled():
++            out.cancel()
++        elif (exc := f.exception()) is not None:
++            out.set_exception(exc)
++        elif (
++            w is not None
++            and not w.cancelled()
++            and (wexc := w.exception()) is not None
++        ):
++            out.set_exception(wexc)
++        else:
++            out.set_result(f.result())
++
++    def relay(f: concurrent.futures.Future) -> None:
++        # runs after commit() (registered first, by FuturesDict), so the write
++        # future of this task, if any, is already tracked
++        w = sync_write_futs.get(task_id)
++        if w is None or w.done():
++            copy(f, w)
++        else:
++            w.add_done_callback(lambda w_: copy(f, w_))
++
++    out.add_done_callback(lambda o: fut.cancel() if o.cancelled() else None)
++    fut.add_done_callback(relay)
++    return out
+ 
+ 
+ def _acall(

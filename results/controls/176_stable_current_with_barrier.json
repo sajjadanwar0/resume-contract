@@ -1,0 +1,100 @@
+{
+  "probe": "176_p18_documented_path_controls",
+  "host": "Sajjad",
+  "utc": "2026-12-28T05:13:00+00:00",
+  "backend": "sqlite",
+  "label": "current_with_barrier",
+  "pins": {
+    "langgraph": "1.3.6",
+    "langgraph-checkpoint": "4.4.2",
+    "langgraph-checkpoint-sqlite": "3.2.0",
+    "pydantic": "2.14.4"
+  },
+  "stable": {
+    "e1_s1_runs": {
+      "exception/same_input": 2,
+      "exception/none": 1,
+      "sigkill_write_durable/same_input": 2,
+      "sigkill_write_durable/none": 1,
+      "sigkill_write_lost/same_input": 2,
+      "sigkill_write_lost/none": 2
+    },
+    "e1_write_durable_at_crash": {
+      "exception/same_input": true,
+      "exception/none": true,
+      "sigkill_write_durable/same_input": true,
+      "sigkill_write_durable/none": true,
+      "sigkill_write_lost/same_input": false,
+      "sigkill_write_lost/none": false
+    },
+    "e1_kill_barrier_states": [
+      "durable"
+    ],
+    "e1_same_input_reruns_completed_task": true,
+    "e1_documented_resume_reruns_durable_task": false,
+    "e1_two_durable_states_recover_alike": {
+      "same_input": true,
+      "none": false
+    },
+    "e2_functional_durable_task_write_is_never_rerun": true,
+    "e2_functional_lost_task_write_is_never_skipped": true,
+    "e2_slow_storage_outcomes": {
+      "functional/sync/slow_task_writes": [
+        "completed_step_rerun"
+      ],
+      "functional/sync/slow_all_writes": [
+        "nothing_to_resume"
+      ],
+      "functional/async/slow_task_writes": [
+        "completed_step_rerun"
+      ],
+      "functional/async/slow_all_writes": [
+        "nothing_to_resume"
+      ],
+      "graph/sync/slow_task_writes": [
+        "not_rerun"
+      ],
+      "graph/sync/slow_all_writes": [
+        "not_rerun"
+      ],
+      "graph/async/slow_task_writes": [
+        "completed_step_rerun"
+      ],
+      "graph/async/slow_all_writes": [
+        "nothing_to_resume"
+      ]
+    },
+    "e3_second_answer_honored": {
+      "fork_raw_config_twice": false,
+      "fork_raw_config_resume_map": false,
+      "fork_raw_config_late": false,
+      "fork_documented_update_state": true,
+      "fork_documented_update_state_edit": true,
+      "fork_documented_replay": true
+    },
+    "e4_invoke_error": {
+      "invalid_graph_input": "ValidationError",
+      "invalid_output_last_node": null,
+      "invalid_output_then_next_node": "ValidationError"
+    },
+    "e4_invalid_value_in_state": {
+      "invalid_graph_input": null,
+      "invalid_output_last_node": true,
+      "invalid_output_then_next_node": null
+    },
+    "e4_get_state_history_error": {
+      "invalid_graph_input": "ValidationError",
+      "invalid_output_last_node": null,
+      "invalid_output_then_next_node": "ValidationError"
+    },
+    "e5_forced_order_outcomes": {
+      "task_writes_delayed": [
+        "not_rerun"
+      ],
+      "checkpoint_delayed": [
+        "not_rerun"
+      ]
+    },
+    "e5_two_orders_recover_alike": true
+  }
+}

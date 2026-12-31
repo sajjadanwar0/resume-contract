@@ -1,0 +1,50 @@
+{
+  "probe": "177_p18_crewai_event_config_controls",
+  "host": "Sajjad",
+  "utc": "2026-12-27T12:25:57+00:00",
+  "label": "current",
+  "pins": {
+    "crewai": "1.15.55"
+  },
+  "stable": {
+    "configs": {
+      "library_default": {
+        "first_run": "RuntimeError",
+        "checkpoints_written": 1,
+        "load_keeps_completed_methods": true,
+        "load_writes_a_checkpoint": false,
+        "restore_reruns_completed_method": false,
+        "restore_s1_runs": [
+          0
+        ]
+      },
+      "method_execution_finished": {
+        "first_run": "RuntimeError",
+        "checkpoints_written": 1,
+        "load_keeps_completed_methods": true,
+        "load_writes_a_checkpoint": false,
+        "restore_reruns_completed_method": false,
+        "restore_s1_runs": [
+          0
+        ]
+      },
+      "wildcard": {
+        "first_run": "RuntimeError",
+        "checkpoints_written": 7,
+        "load_keeps_completed_methods": false,
+        "load_writes_a_checkpoint": true,
+        "restore_reruns_completed_method": true,
+        "restore_s1_runs": [
+          1
+        ]
+      }
+    },
+    "load_keeps_completed_methods_by_subscription": {
+      "flow_created": false,
+      "flow_started": true,
+      "method_execution_started": true,
+      "method_execution_finished": true,
+      "*": false
+    }
+  }
+}

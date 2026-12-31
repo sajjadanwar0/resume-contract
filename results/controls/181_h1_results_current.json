@@ -1,0 +1,243 @@
+{
+ "probe": "181_p19_start_rule",
+ "harness": 1,
+ "label": "current",
+ "utc": "2026-12-28T19:53:33Z",
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "pins": {
+  "langgraph": "1.3.6",
+  "langgraph-checkpoint": "4.4.2",
+  "langgraph-checkpoint-sqlite": "3.2.0"
+ },
+ "loop_matches_wheel_record": true,
+ "loop_sha256": "f82b4d8bd4c9c44c433f674996ddd30f5fe8ab8db76e12b575aa7d921e96f357",
+ "reps": 100,
+ "forced_reps": 20,
+ "order_runs": 300,
+ "slow_write_ms": 50,
+ "seconds": 588,
+ "raw": {
+  "order": {
+   "functional/sync": {
+    "returncode": 0,
+    "runs": 300,
+    "after_s1": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 177,
+     "successor_started_before_write_began": 0,
+     "width_ms": {
+      "p50": 0.705,
+      "p95": 1.274,
+      "max": 3.611
+     },
+     "lag_ms": {
+      "min": -2.548,
+      "p05": -0.152,
+      "p50": -0.018
+     }
+    },
+    "after_s2": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 92,
+     "successor_started_before_write_began": 0,
+     "width_ms": {
+      "p50": 0.606,
+      "p95": 1.491,
+      "max": 4.469
+     },
+     "lag_ms": {
+      "min": -0.289,
+      "p05": -0.092,
+      "p50": 0.125
+     }
+    }
+   },
+   "functional/async": {
+    "returncode": 0,
+    "runs": 300,
+    "after_s1": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 154,
+     "successor_started_before_write_began": 0,
+     "width_ms": {
+      "p50": 0.684,
+      "p95": 1.008,
+      "max": 2.818
+     },
+     "lag_ms": {
+      "min": -1.61,
+      "p05": -0.137,
+      "p50": -0.015
+     }
+    },
+    "after_s2": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 92,
+     "successor_started_before_write_began": 0,
+     "width_ms": {
+      "p50": 0.627,
+      "p95": 2.287,
+      "max": 4.131
+     },
+     "lag_ms": {
+      "min": -0.317,
+      "p05": -0.107,
+      "p50": 0.12
+     }
+    }
+   },
+   "graph/sync": {
+    "returncode": 0,
+    "runs": 300,
+    "after_s1": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 0,
+     "successor_started_before_write_began": 0,
+     "width_ms": {
+      "p50": 0.342,
+      "p95": 0.505,
+      "max": 1.079
+     },
+     "lag_ms": {
+      "min": 0.242,
+      "p05": 0.263,
+      "p50": 0.315
+     }
+    },
+    "after_s2": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 0,
+     "successor_started_before_write_began": 0,
+     "width_ms": {
+      "p50": 0.32,
+      "p95": 0.469,
+      "max": 0.628
+     },
+     "lag_ms": {
+      "min": 0.203,
+      "p05": 0.228,
+      "p50": 0.279
+     }
+    }
+   },
+   "graph/async": {
+    "returncode": 0,
+    "runs": 300,
+    "after_s1": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 299,
+     "successor_started_before_write_began": 285,
+     "width_ms": {
+      "p50": 0.563,
+      "p95": 0.935,
+      "max": 1.595
+     },
+     "lag_ms": {
+      "min": -1.287,
+      "p05": -0.427,
+      "p50": -0.223
+     }
+    },
+    "after_s2": {
+     "n": 300,
+     "no_write_before_return": 0,
+     "successor_started_before_write_returned": 297,
+     "successor_started_before_write_began": 285,
+     "width_ms": {
+      "p50": 0.46,
+      "p95": 0.773,
+      "max": 1.111
+     },
+     "lag_ms": {
+      "min": -0.815,
+      "p05": -0.35,
+      "p50": -0.168
+     }
+    }
+   }
+  },
+  "kill": {
+   "functional/sync/stock": {
+    "cycles": 100,
+    "unusable_cycles": 0,
+    "ran_again": {
+     "none": 96,
+     "s2_only": 4
+    },
+    "durable_state_at_kill": {
+     "s1_durable/s2_durable": 96,
+     "s1_durable/s2_lost": 4
+    },
+    "cycles_where_rerun_differs_from_durable_state": 0
+   },
+   "functional/async/stock": {
+    "cycles": 100,
+    "unusable_cycles": 0,
+    "ran_again": {
+     "none": 94,
+     "s2_only": 6
+    },
+    "durable_state_at_kill": {
+     "s1_durable/s2_durable": 94,
+     "s1_durable/s2_lost": 6
+    },
+    "cycles_where_rerun_differs_from_durable_state": 0
+   },
+   "graph/sync/stock": {
+    "cycles": 100,
+    "unusable_cycles": 0,
+    "ran_again": {
+     "none": 100
+    },
+    "durable_state_at_kill": {
+     "s1_durable/s2_durable": 100
+    },
+    "cycles_where_rerun_differs_from_durable_state": 0
+   },
+   "graph/async/stock": {
+    "cycles": 100,
+    "unusable_cycles": 0,
+    "ran_again": {
+     "s2_only": 99,
+     "none": 1
+    },
+    "durable_state_at_kill": {
+     "s1_durable/s2_lost": 99,
+     "s1_durable/s2_durable": 1
+    },
+    "cycles_where_rerun_differs_from_durable_state": 0
+   },
+   "functional/sync/slow_task_writes": {
+    "cycles": 20,
+    "unusable_cycles": 0,
+    "ran_again": {
+     "both": 20
+    },
+    "durable_state_at_kill": {
+     "s1_lost/s2_lost": 20
+    },
+    "cycles_where_rerun_differs_from_durable_state": 0
+   },
+   "graph/sync/slow_task_writes": {
+    "cycles": 20,
+    "unusable_cycles": 0,
+    "ran_again": {
+     "none": 20
+    },
+    "durable_state_at_kill": {
+     "s1_durable/s2_durable": 20
+    },
+    "cycles_where_rerun_differs_from_durable_state": 0
+   }
+  }
+ }
+}

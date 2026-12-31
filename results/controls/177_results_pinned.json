@@ -1,0 +1,502 @@
+{
+  "probe": "177_p18_crewai_event_config_controls",
+  "harness": 2,
+  "host": "Sajjad",
+  "utc": "2026-12-26T13:26:36+00:00",
+  "label": "pinned",
+  "seconds": 354,
+  "switches": {
+    "CREWAI_DISABLE_TELEMETRY": "true",
+    "CREWAI_DISABLE_TRACKING": "true",
+    "OTEL_SDK_DISABLED": "true",
+    "CREWAI_TRACING_ENABLED": "false",
+    "CREWAI_TESTING": "true"
+  },
+  "python": "3.12.10",
+  "pins": {
+    "crewai": "1.15.2"
+  },
+  "raw": {
+    "configs": {
+      "library_default": {
+        "first": {
+          "first_run": "RuntimeError",
+          "s1_runs": 1,
+          "seconds": 14.5
+        },
+        "checkpoints_written": 0,
+        "files": []
+      },
+      "method_execution_finished": {
+        "first": {
+          "first_run": "RuntimeError",
+          "s1_runs": 1,
+          "seconds": 40.7
+        },
+        "checkpoints_written": 1,
+        "files": [
+          {
+            "trigger": "method_execution_finished",
+            "file_completed": [
+              "s1"
+            ],
+            "file_counter": 1,
+            "file_on_events": [
+              "method_execution_finished"
+            ],
+            "load": {
+              "loaded_completed_at_return": [
+                "s1"
+              ],
+              "loaded_counter_at_return": 1,
+              "loaded_completed": [
+                "s1"
+              ],
+              "loaded_counter": 1,
+              "field_sync_calls_during_load": [],
+              "seconds": 4.0
+            },
+            "checkpoints_written_by_load": [],
+            "restore": {
+              "before_kickoff": {
+                "completed": [
+                  "s1"
+                ],
+                "counter": 1
+              },
+              "s1_runs_on_restore": 0,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 18.9
+            }
+          }
+        ]
+      },
+      "wildcard": {
+        "first": {
+          "first_run": "RuntimeError",
+          "s1_runs": 1,
+          "seconds": 38.2
+        },
+        "checkpoints_written": 6,
+        "files": [
+          {
+            "trigger": "flow_created",
+            "file_completed": null,
+            "file_counter": 0,
+            "file_on_events": [
+              "*"
+            ],
+            "load": {
+              "loaded_completed_at_return": null,
+              "loaded_counter_at_return": null,
+              "loaded_completed": null,
+              "loaded_counter": null,
+              "field_sync_calls_during_load": [
+                {
+                  "completed_before": null,
+                  "completed_after": null,
+                  "stack": [
+                    "runtime.py:508:_prepare_entities",
+                    "checkpoint_listener.py:143:_do_checkpoint",
+                    "checkpoint_listener.py:242:_on_any_event",
+                    "handlers.py:76:is_call_handler_safe",
+                    "event_bus.py:419:_call_handlers",
+                    "thread.py:59:run",
+                    "thread.py:93:_worker"
+                  ]
+                }
+              ],
+              "seconds": 4.2
+            },
+            "checkpoints_written_by_load": [
+              "flow_created"
+            ],
+            "restore": {
+              "before_kickoff": {
+                "completed": [],
+                "counter": 0
+              },
+              "s1_runs_on_restore": 1,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 30.6
+            }
+          },
+          {
+            "trigger": "flow_started",
+            "file_completed": null,
+            "file_counter": 0,
+            "file_on_events": [
+              "*"
+            ],
+            "load": {
+              "loaded_completed_at_return": null,
+              "loaded_counter_at_return": 0,
+              "loaded_completed": null,
+              "loaded_counter": null,
+              "field_sync_calls_during_load": [
+                {
+                  "completed_before": null,
+                  "completed_after": null,
+                  "stack": [
+                    "runtime.py:508:_prepare_entities",
+                    "checkpoint_listener.py:143:_do_checkpoint",
+                    "checkpoint_listener.py:242:_on_any_event",
+                    "handlers.py:76:is_call_handler_safe",
+                    "event_bus.py:419:_call_handlers",
+                    "thread.py:59:run",
+                    "thread.py:93:_worker"
+                  ]
+                }
+              ],
+              "seconds": 4.2
+            },
+            "checkpoints_written_by_load": [
+              "flow_created"
+            ],
+            "restore": {
+              "before_kickoff": {
+                "completed": [],
+                "counter": 0
+              },
+              "s1_runs_on_restore": 1,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 20.6
+            }
+          },
+          {
+            "trigger": "method_execution_started",
+            "file_completed": [
+              "s1"
+            ],
+            "file_counter": 1,
+            "file_on_events": [
+              "*"
+            ],
+            "load": {
+              "loaded_completed_at_return": [
+                "s1"
+              ],
+              "loaded_counter_at_return": 1,
+              "loaded_completed": null,
+              "loaded_counter": null,
+              "field_sync_calls_during_load": [
+                {
+                  "completed_before": [
+                    "s1"
+                  ],
+                  "completed_after": null,
+                  "stack": [
+                    "runtime.py:508:_prepare_entities",
+                    "checkpoint_listener.py:143:_do_checkpoint",
+                    "checkpoint_listener.py:242:_on_any_event",
+                    "handlers.py:76:is_call_handler_safe",
+                    "event_bus.py:419:_call_handlers",
+                    "thread.py:59:run",
+                    "thread.py:93:_worker"
+                  ]
+                }
+              ],
+              "seconds": 4.3
+            },
+            "checkpoints_written_by_load": [
+              "flow_created"
+            ],
+            "restore": {
+              "before_kickoff": {
+                "completed": [],
+                "counter": 0
+              },
+              "s1_runs_on_restore": 1,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 28.0
+            }
+          },
+          {
+            "trigger": "method_execution_started",
+            "file_completed": [
+              "s1"
+            ],
+            "file_counter": 1,
+            "file_on_events": [
+              "*"
+            ],
+            "load": {
+              "loaded_completed_at_return": [
+                "s1"
+              ],
+              "loaded_counter_at_return": 1,
+              "loaded_completed": null,
+              "loaded_counter": null,
+              "field_sync_calls_during_load": [
+                {
+                  "completed_before": [
+                    "s1"
+                  ],
+                  "completed_after": null,
+                  "stack": [
+                    "runtime.py:508:_prepare_entities",
+                    "checkpoint_listener.py:143:_do_checkpoint",
+                    "checkpoint_listener.py:242:_on_any_event",
+                    "handlers.py:76:is_call_handler_safe",
+                    "event_bus.py:419:_call_handlers",
+                    "thread.py:59:run",
+                    "thread.py:93:_worker"
+                  ]
+                }
+              ],
+              "seconds": 4.4
+            },
+            "checkpoints_written_by_load": [
+              "flow_created"
+            ],
+            "restore": {
+              "before_kickoff": {
+                "completed": [],
+                "counter": 0
+              },
+              "s1_runs_on_restore": 1,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 21.4
+            }
+          },
+          {
+            "trigger": "method_execution_finished",
+            "file_completed": [
+              "s1"
+            ],
+            "file_counter": 1,
+            "file_on_events": [
+              "*"
+            ],
+            "load": {
+              "loaded_completed_at_return": [
+                "s1"
+              ],
+              "loaded_counter_at_return": 1,
+              "loaded_completed": null,
+              "loaded_counter": null,
+              "field_sync_calls_during_load": [
+                {
+                  "completed_before": [
+                    "s1"
+                  ],
+                  "completed_after": null,
+                  "stack": [
+                    "runtime.py:508:_prepare_entities",
+                    "checkpoint_listener.py:143:_do_checkpoint",
+                    "checkpoint_listener.py:242:_on_any_event",
+                    "handlers.py:76:is_call_handler_safe",
+                    "event_bus.py:419:_call_handlers",
+                    "thread.py:59:run",
+                    "thread.py:93:_worker"
+                  ]
+                }
+              ],
+              "seconds": 4.3
+            },
+            "checkpoints_written_by_load": [
+              "flow_created"
+            ],
+            "restore": {
+              "before_kickoff": {
+                "completed": [],
+                "counter": 0
+              },
+              "s1_runs_on_restore": 1,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 35.3
+            }
+          },
+          {
+            "trigger": "method_execution_failed",
+            "file_completed": [
+              "s1"
+            ],
+            "file_counter": 1,
+            "file_on_events": [
+              "*"
+            ],
+            "load": {
+              "loaded_completed_at_return": [
+                "s1"
+              ],
+              "loaded_counter_at_return": 1,
+              "loaded_completed": null,
+              "loaded_counter": null,
+              "field_sync_calls_during_load": [
+                {
+                  "completed_before": [
+                    "s1"
+                  ],
+                  "completed_after": null,
+                  "stack": [
+                    "runtime.py:508:_prepare_entities",
+                    "checkpoint_listener.py:143:_do_checkpoint",
+                    "checkpoint_listener.py:242:_on_any_event",
+                    "handlers.py:76:is_call_handler_safe",
+                    "event_bus.py:419:_call_handlers",
+                    "thread.py:59:run",
+                    "thread.py:93:_worker"
+                  ]
+                }
+              ],
+              "seconds": 3.9
+            },
+            "checkpoints_written_by_load": [
+              "flow_created"
+            ],
+            "restore": {
+              "before_kickoff": {
+                "completed": [],
+                "counter": 0
+              },
+              "s1_runs_on_restore": 1,
+              "s2_runs_on_restore": 1,
+              "counter_after_restore": 11,
+              "seconds": 57.2
+            }
+          }
+        ]
+      }
+    },
+    "subscription_matrix": {
+      "source_trigger": "method_execution_started",
+      "variants": {
+        "flow_created": {
+          "loaded_completed_at_return": [
+            "s1"
+          ],
+          "loaded_counter_at_return": 1,
+          "loaded_completed": null,
+          "loaded_counter": null,
+          "field_sync_calls_during_load": [
+            {
+              "completed_before": [
+                "s1"
+              ],
+              "completed_after": null,
+              "stack": [
+                "runtime.py:508:_prepare_entities",
+                "checkpoint_listener.py:143:_do_checkpoint",
+                "checkpoint_listener.py:242:_on_any_event",
+                "handlers.py:76:is_call_handler_safe",
+                "event_bus.py:419:_call_handlers",
+                "thread.py:59:run",
+                "thread.py:93:_worker"
+              ]
+            }
+          ],
+          "seconds": 3.7
+        },
+        "flow_started": {
+          "loaded_completed_at_return": [
+            "s1"
+          ],
+          "loaded_counter_at_return": 1,
+          "loaded_completed": [
+            "s1"
+          ],
+          "loaded_counter": 1,
+          "field_sync_calls_during_load": [],
+          "seconds": 3.8
+        },
+        "method_execution_started": {
+          "loaded_completed_at_return": [
+            "s1"
+          ],
+          "loaded_counter_at_return": 1,
+          "loaded_completed": [
+            "s1"
+          ],
+          "loaded_counter": 1,
+          "field_sync_calls_during_load": [],
+          "seconds": 3.8
+        },
+        "method_execution_finished": {
+          "loaded_completed_at_return": [
+            "s1"
+          ],
+          "loaded_counter_at_return": 1,
+          "loaded_completed": [
+            "s1"
+          ],
+          "loaded_counter": 1,
+          "field_sync_calls_during_load": [],
+          "seconds": 3.8
+        },
+        "*": {
+          "loaded_completed_at_return": [
+            "s1"
+          ],
+          "loaded_counter_at_return": 1,
+          "loaded_completed": null,
+          "loaded_counter": null,
+          "field_sync_calls_during_load": [
+            {
+              "completed_before": [
+                "s1"
+              ],
+              "completed_after": null,
+              "stack": [
+                "runtime.py:508:_prepare_entities",
+                "checkpoint_listener.py:143:_do_checkpoint",
+                "checkpoint_listener.py:242:_on_any_event",
+                "handlers.py:76:is_call_handler_safe",
+                "event_bus.py:419:_call_handlers",
+                "thread.py:59:run",
+                "thread.py:93:_worker"
+              ]
+            }
+          ],
+          "seconds": 3.7
+        }
+      }
+    }
+  },
+  "stable": {
+    "configs": {
+      "library_default": {
+        "first_run": "RuntimeError",
+        "checkpoints_written": 0,
+        "load_keeps_completed_methods": null,
+        "load_writes_a_checkpoint": null,
+        "restore_reruns_completed_method": null,
+        "restore_s1_runs": []
+      },
+      "method_execution_finished": {
+        "first_run": "RuntimeError",
+        "checkpoints_written": 1,
+        "load_keeps_completed_methods": true,
+        "load_writes_a_checkpoint": false,
+        "restore_reruns_completed_method": false,
+        "restore_s1_runs": [
+          0
+        ]
+      },
+      "wildcard": {
+        "first_run": "RuntimeError",
+        "checkpoints_written": 6,
+        "load_keeps_completed_methods": false,
+        "load_writes_a_checkpoint": true,
+        "restore_reruns_completed_method": true,
+        "restore_s1_runs": [
+          1
+        ]
+      }
+    },
+    "load_keeps_completed_methods_by_subscription": {
+      "flow_created": false,
+      "flow_started": true,
+      "method_execution_started": true,
+      "method_execution_finished": true,
+      "*": false
+    }
+  },
+  "replaces": null
+}

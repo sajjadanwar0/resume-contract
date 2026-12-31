@@ -1,0 +1,433 @@
+{
+  "probe": "176_p18_documented_path_controls",
+  "harness": 2,
+  "host": "Sajjad",
+  "utc": "2026-12-28T04:47:20+00:00",
+  "backend": "sqlite",
+  "label": "pinned",
+  "seconds": 658,
+  "seconds_per_cycle": 1.09,
+  "tracing_variables_removed": [],
+  "langgraph_loop_matches_wheel_record": true,
+  "langgraph_loop_sha256": "33150cf70fc08fd01affeae0345aa20569d2705704e3d209733d9c7b43dd5c0a",
+  "python": "3.12.10",
+  "cpu_count": 16,
+  "pins": {
+    "langgraph": "1.2.9",
+    "langgraph-checkpoint": "4.1.1",
+    "langgraph-checkpoint-sqlite": "3.1.0",
+    "pydantic": "2.13.4"
+  },
+  "reps": 100,
+  "slow_write_ms": 50,
+  "slow_cell_reps": 10,
+  "race_delay_s": 0.08,
+  "raw": {
+    "crash_resume": {
+      "exception/same_input": {
+        "first_returncode": 0,
+        "barrier": null,
+        "s1_at_crash": 1,
+        "write_rows_at_crash": 3,
+        "checkpoint_rows_at_crash": 1,
+        "resume_returncode": 0,
+        "resume_stdout": "{\"result\": 12}",
+        "resume_stderr_tail": "",
+        "s1_after_resume": 2,
+        "s2_after_resume": 1
+      },
+      "exception/none": {
+        "first_returncode": 0,
+        "barrier": null,
+        "s1_at_crash": 1,
+        "write_rows_at_crash": 3,
+        "checkpoint_rows_at_crash": 1,
+        "resume_returncode": 0,
+        "resume_stdout": "{\"result\": 12}",
+        "resume_stderr_tail": "",
+        "s1_after_resume": 1,
+        "s2_after_resume": 1
+      },
+      "sigkill_write_durable/same_input": {
+        "first_returncode": -9,
+        "barrier": "durable",
+        "s1_at_crash": 1,
+        "write_rows_at_crash": 1,
+        "checkpoint_rows_at_crash": 1,
+        "resume_returncode": 0,
+        "resume_stdout": "{\"result\": 12}",
+        "resume_stderr_tail": "",
+        "s1_after_resume": 2,
+        "s2_after_resume": 1
+      },
+      "sigkill_write_durable/none": {
+        "first_returncode": -9,
+        "barrier": "durable",
+        "s1_at_crash": 1,
+        "write_rows_at_crash": 1,
+        "checkpoint_rows_at_crash": 1,
+        "resume_returncode": 0,
+        "resume_stdout": "{\"result\": 12}",
+        "resume_stderr_tail": "",
+        "s1_after_resume": 1,
+        "s2_after_resume": 1
+      },
+      "sigkill_write_lost/same_input": {
+        "first_returncode": -9,
+        "barrier": null,
+        "s1_at_crash": 1,
+        "write_rows_at_crash": 0,
+        "checkpoint_rows_at_crash": 1,
+        "resume_returncode": 0,
+        "resume_stdout": "{\"result\": 12}",
+        "resume_stderr_tail": "",
+        "s1_after_resume": 2,
+        "s2_after_resume": 1
+      },
+      "sigkill_write_lost/none": {
+        "first_returncode": -9,
+        "barrier": null,
+        "s1_at_crash": 1,
+        "write_rows_at_crash": 0,
+        "checkpoint_rows_at_crash": 1,
+        "resume_returncode": 0,
+        "resume_stdout": "{\"result\": 12}",
+        "resume_stderr_tail": "",
+        "s1_after_resume": 2,
+        "s2_after_resume": 1
+      }
+    },
+    "sync_window": {
+      "functional/sync/stock": {
+        "reps": 100,
+        "outcomes": {
+          "completed_step_rerun": 34,
+          "not_rerun": 66
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/completed_step_rerun": 34,
+          "any_checkpoint_durable/not_rerun": 66,
+          "task_write_durable/not_rerun": 66,
+          "task_write_lost/completed_step_rerun": 34
+        }
+      },
+      "functional/sync/slow_task_writes": {
+        "reps": 10,
+        "outcomes": {
+          "completed_step_rerun": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/completed_step_rerun": 10,
+          "task_write_lost/completed_step_rerun": 10
+        }
+      },
+      "functional/sync/slow_all_writes": {
+        "reps": 10,
+        "outcomes": {
+          "nothing_to_resume": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_absent/nothing_to_resume": 10,
+          "task_write_lost/nothing_to_resume": 10
+        }
+      },
+      "functional/async/stock": {
+        "reps": 100,
+        "outcomes": {
+          "completed_step_rerun": 32,
+          "not_rerun": 68
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/completed_step_rerun": 32,
+          "any_checkpoint_durable/not_rerun": 68,
+          "task_write_durable/not_rerun": 68,
+          "task_write_lost/completed_step_rerun": 32
+        }
+      },
+      "functional/async/slow_task_writes": {
+        "reps": 10,
+        "outcomes": {
+          "completed_step_rerun": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/completed_step_rerun": 10,
+          "task_write_lost/completed_step_rerun": 10
+        }
+      },
+      "functional/async/slow_all_writes": {
+        "reps": 10,
+        "outcomes": {
+          "nothing_to_resume": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_absent/nothing_to_resume": 10,
+          "task_write_lost/nothing_to_resume": 10
+        }
+      },
+      "graph/sync/stock": {
+        "reps": 100,
+        "outcomes": {
+          "not_rerun": 100
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/not_rerun": 100
+        }
+      },
+      "graph/sync/slow_task_writes": {
+        "reps": 10,
+        "outcomes": {
+          "not_rerun": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/not_rerun": 10
+        }
+      },
+      "graph/sync/slow_all_writes": {
+        "reps": 10,
+        "outcomes": {
+          "not_rerun": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/not_rerun": 10
+        }
+      },
+      "graph/async/stock": {
+        "reps": 100,
+        "outcomes": {
+          "completed_step_rerun": 98,
+          "not_rerun": 2
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/completed_step_rerun": 98,
+          "any_checkpoint_durable/not_rerun": 2
+        }
+      },
+      "graph/async/slow_task_writes": {
+        "reps": 10,
+        "outcomes": {
+          "completed_step_rerun": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_durable/completed_step_rerun": 10
+        }
+      },
+      "graph/async/slow_all_writes": {
+        "reps": 10,
+        "outcomes": {
+          "nothing_to_resume": 10
+        },
+        "by_durable_state_at_kill": {
+          "any_checkpoint_absent/nothing_to_resume": 10
+        }
+      }
+    },
+    "superseding_put": {
+      "natural": {
+        "reps": 100,
+        "killed_as_injected": 100,
+        "outcomes": {
+          "completed_step_rerun": 86,
+          "not_rerun": 14
+        },
+        "write_rows_at_crash": {
+          "4": 86,
+          "6": 14
+        }
+      },
+      "task_writes_delayed": {
+        "reps": 10,
+        "killed_as_injected": 10,
+        "outcomes": {
+          "completed_step_rerun": 10
+        },
+        "write_rows_at_crash": {
+          "0": 10
+        }
+      },
+      "checkpoint_delayed": {
+        "reps": 10,
+        "killed_as_injected": 10,
+        "outcomes": {
+          "not_rerun": 10
+        },
+        "write_rows_at_crash": {
+          "6": 10
+        }
+      }
+    },
+    "fork_paths": {
+      "fork_raw_config_twice": {
+        "first": 1,
+        "second": 1,
+        "node_saw": [
+          true,
+          true
+        ],
+        "second_answer_honored": false
+      },
+      "fork_raw_config_resume_map": {
+        "first": 1,
+        "second": 1,
+        "node_saw": [
+          true,
+          true
+        ],
+        "second_answer_honored": false
+      },
+      "fork_raw_config_late": {
+        "first": 1,
+        "second": 1,
+        "node_saw": [
+          true,
+          true
+        ],
+        "second_answer_honored": false
+      },
+      "fork_documented_update_state": {
+        "first": 1,
+        "second": 0,
+        "node_saw": [
+          true,
+          false
+        ],
+        "second_answer_honored": true
+      },
+      "fork_documented_update_state_edit": {
+        "first": 1,
+        "second": 100,
+        "node_saw": [
+          true,
+          false
+        ],
+        "second_answer_honored": true
+      },
+      "fork_documented_replay": {
+        "first": 1,
+        "replay_paused_again": true,
+        "second": 0,
+        "node_saw": [
+          true,
+          false
+        ],
+        "second_answer_honored": true
+      }
+    },
+    "validity": {
+      "invalid_graph_input": {
+        "invoke_error": "ValidationError",
+        "get_state_error": "ValidationError",
+        "invalid_value_in_state": null,
+        "get_state_history_error": "ValidationError",
+        "invalid_value_in_history": null
+      },
+      "invalid_output_last_node": {
+        "invoke_error": null,
+        "get_state_error": null,
+        "invalid_value_in_state": true,
+        "get_state_history_error": null,
+        "invalid_value_in_history": true
+      },
+      "invalid_output_then_next_node": {
+        "invoke_error": "ValidationError",
+        "get_state_error": "ValidationError",
+        "invalid_value_in_state": null,
+        "get_state_history_error": "ValidationError",
+        "invalid_value_in_history": null
+      }
+    }
+  },
+  "stable": {
+    "e1_s1_runs": {
+      "exception/same_input": 2,
+      "exception/none": 1,
+      "sigkill_write_durable/same_input": 2,
+      "sigkill_write_durable/none": 1,
+      "sigkill_write_lost/same_input": 2,
+      "sigkill_write_lost/none": 2
+    },
+    "e1_write_durable_at_crash": {
+      "exception/same_input": true,
+      "exception/none": true,
+      "sigkill_write_durable/same_input": true,
+      "sigkill_write_durable/none": true,
+      "sigkill_write_lost/same_input": false,
+      "sigkill_write_lost/none": false
+    },
+    "e1_kill_barrier_states": [
+      "durable"
+    ],
+    "e1_same_input_reruns_completed_task": true,
+    "e1_documented_resume_reruns_durable_task": false,
+    "e1_two_durable_states_recover_alike": {
+      "same_input": true,
+      "none": false
+    },
+    "e2_functional_durable_task_write_is_never_rerun": true,
+    "e2_functional_lost_task_write_is_never_skipped": true,
+    "e2_slow_storage_outcomes": {
+      "functional/sync/slow_task_writes": [
+        "completed_step_rerun"
+      ],
+      "functional/sync/slow_all_writes": [
+        "nothing_to_resume"
+      ],
+      "functional/async/slow_task_writes": [
+        "completed_step_rerun"
+      ],
+      "functional/async/slow_all_writes": [
+        "nothing_to_resume"
+      ],
+      "graph/sync/slow_task_writes": [
+        "not_rerun"
+      ],
+      "graph/sync/slow_all_writes": [
+        "not_rerun"
+      ],
+      "graph/async/slow_task_writes": [
+        "completed_step_rerun"
+      ],
+      "graph/async/slow_all_writes": [
+        "nothing_to_resume"
+      ]
+    },
+    "e3_second_answer_honored": {
+      "fork_raw_config_twice": false,
+      "fork_raw_config_resume_map": false,
+      "fork_raw_config_late": false,
+      "fork_documented_update_state": true,
+      "fork_documented_update_state_edit": true,
+      "fork_documented_replay": true
+    },
+    "e4_invoke_error": {
+      "invalid_graph_input": "ValidationError",
+      "invalid_output_last_node": null,
+      "invalid_output_then_next_node": "ValidationError"
+    },
+    "e4_invalid_value_in_state": {
+      "invalid_graph_input": null,
+      "invalid_output_last_node": true,
+      "invalid_output_then_next_node": null
+    },
+    "e4_get_state_history_error": {
+      "invalid_graph_input": "ValidationError",
+      "invalid_output_last_node": null,
+      "invalid_output_then_next_node": "ValidationError"
+    },
+    "e5_forced_order_outcomes": {
+      "task_writes_delayed": [
+        "completed_step_rerun"
+      ],
+      "checkpoint_delayed": [
+        "not_rerun"
+      ]
+    },
+    "e5_two_orders_recover_alike": false
+  },
+  "replaces": {
+    "utc": "2026-12-26T12:48:30+00:00",
+    "host": "Sajjad",
+    "harness": 2,
+    "reps": 30,
+    "seconds": 301
+  }
+}
