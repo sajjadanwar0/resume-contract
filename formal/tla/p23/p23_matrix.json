@@ -1,0 +1,171 @@
+{
+ "entry": {
+  "cells": [
+   {
+    "distinct_states": 148,
+    "expected": "holds",
+    "invariant": "PrefixClosed",
+    "module": "StartRuleEntryFacts",
+    "row": "reference",
+    "states_generated": 190,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 148,
+    "expected": "holds",
+    "invariant": "OneOpen",
+    "module": "StartRuleEntryFacts",
+    "row": "reference",
+    "states_generated": 190,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 42,
+    "expected": "violated",
+    "invariant": "PrefixClosed",
+    "module": "StartRuleEntryFacts",
+    "row": "earlyenter",
+    "states_generated": 57,
+    "verdict": "violated"
+   },
+   {
+    "distinct_states": 27,
+    "expected": "violated",
+    "invariant": "OneOpen",
+    "module": "StartRuleEntryFacts",
+    "row": "earlyenter",
+    "states_generated": 37,
+    "verdict": "violated"
+   }
+  ],
+  "cells_matching_expected_footprint": 4,
+  "invocation": "tlc2.TLC -deadlock -config <cfg> -workers 1 <Module>.tla",
+  "module_sha256": {
+   "StartRuleEntry.tla": "82cb9d8c9a719366d657b3a3fee33708ebed735e29cd1abec4bd9b8f876e73c2",
+   "StartRuleEntryFacts.tla": "34943f23ec390af85d98fffb7b05f5aec96acb64d82a1d2db9118fe2a18fa57a"
+  },
+  "runs": 4,
+  "tlc_version": "TLC2 Version 2026.04.09.014118 (rev: 389440f)",
+  "utc": "2027-01-01T14:50:59Z"
+ },
+ "rdo": {
+  "cells": [
+   {
+    "distinct_states": 144,
+    "expected": "holds",
+    "invariant": "RDd",
+    "module": "RDOrder",
+    "row": "stock",
+    "states_generated": 337,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 114,
+    "expected": "violated",
+    "invariant": "RDoPut",
+    "module": "RDOrder",
+    "row": "stock",
+    "states_generated": 243,
+    "verdict": "violated"
+   },
+   {
+    "distinct_states": 123,
+    "expected": "violated",
+    "invariant": "RDoHandOver",
+    "module": "RDOrder",
+    "row": "stock",
+    "states_generated": 266,
+    "verdict": "violated"
+   },
+   {
+    "distinct_states": 81,
+    "expected": "holds",
+    "invariant": "RDd",
+    "module": "RDOrder",
+    "row": "barrier",
+    "states_generated": 163,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 81,
+    "expected": "holds",
+    "invariant": "RDoPut",
+    "module": "RDOrder",
+    "row": "barrier",
+    "states_generated": 163,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 66,
+    "expected": "violated",
+    "invariant": "RDoHandOver",
+    "module": "RDOrder",
+    "row": "barrier",
+    "states_generated": 124,
+    "verdict": "violated"
+   },
+   {
+    "distinct_states": 100,
+    "expected": "holds",
+    "invariant": "RDd",
+    "module": "RDOrder",
+    "row": "handoverwait",
+    "states_generated": 221,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 75,
+    "expected": "violated",
+    "invariant": "RDoPut",
+    "module": "RDOrder",
+    "row": "handoverwait",
+    "states_generated": 145,
+    "verdict": "violated"
+   },
+   {
+    "distinct_states": 100,
+    "expected": "holds",
+    "invariant": "RDoHandOver",
+    "module": "RDOrder",
+    "row": "handoverwait",
+    "states_generated": 221,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 49,
+    "expected": "holds",
+    "invariant": "RDd",
+    "module": "RDOrder",
+    "row": "barrier_handoverwait",
+    "states_generated": 85,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 49,
+    "expected": "holds",
+    "invariant": "RDoPut",
+    "module": "RDOrder",
+    "row": "barrier_handoverwait",
+    "states_generated": 85,
+    "verdict": "holds"
+   },
+   {
+    "distinct_states": 49,
+    "expected": "holds",
+    "invariant": "RDoHandOver",
+    "module": "RDOrder",
+    "row": "barrier_handoverwait",
+    "states_generated": 85,
+    "verdict": "holds"
+   }
+  ],
+  "cells_matching_expected_footprint": 12,
+  "invocation": "tlc2.TLC -deadlock -config <cfg> -workers 1 <Module>.tla",
+  "module_sha256": {
+   "RDOrder.tla": "557377681d83113f3d64f8f0c0873aaf5657a2ec472444df1b968becdff9d748"
+  },
+  "runs": 12,
+  "tlc_version": "TLC2 Version 2026.04.09.014118 (rev: 389440f)",
+  "utc": "2027-01-01T14:51:06Z"
+ }
+}

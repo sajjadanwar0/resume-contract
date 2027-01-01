@@ -1,0 +1,23 @@
+{
+  "utc": "2027-01-01T14:50:57Z",
+  "tlapm_version": "fd3988f",
+  "obligations_proved": 92,
+  "obligations_failed": 0,
+  "duration_seconds": 1,
+  "host": "Linux x86_64",
+  "spec_sha256": "82cb9d8c9a719366d657b3a3fee33708ebed735e29cd1abec4bd9b8f876e73c2",
+  "facts_sha256": "34943f23ec390af85d98fffb7b05f5aec96acb64d82a1d2db9118fe2a18fa57a",
+  "proofs_sha256": "78b9d1fa55260b086ee0721202b2292ae90d8dc927bcb6dbb40bc62c96d3ba6d",
+  "theorems": [
+    "EntryGivesEffectAlways",
+    "LinkInitiation",
+    "LinkConsecution",
+    "LinkAlways",
+    "EffectNeedsEntry",
+    "Initiation",
+    "Consecution",
+    "Sufficiency",
+    "EntrySafety"
+  ],
+  "scope": "EntryGivesEffectAlways, LinkAlways, EffectNeedsEntry: every configuration. Initiation, Consecution, Sufficiency, EntrySafety: FaultEarlyEnter FALSE. Any number of tasks and of crashes."
+}

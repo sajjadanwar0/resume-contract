@@ -1,0 +1,72 @@
+TLC2 Version 2026.04.09.014118 (rev: 389440f)
+Running breadth-first search Model-Checking with fp 77 and seed -2061886693790009940 with 1 worker on 16 cores with 6741MB heap and 64MB offheap memory [pid: 3477819] (Linux 7.0.0-56-generic amd64, Ubuntu 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/rc189m_ypz2f7_h/RDOrder.tla
+Parsing file /tmp/tlc-2524172810229305113/Naturals.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-2524172810229305113/_TLCTrace.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-2524172810229305113/TLC.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-2524172810229305113/TLCExt.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-2524172810229305113/Sequences.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-2524172810229305113/FiniteSets.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-2524172810229305113/Integers.tla (jar:file:/home/neo/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RDOrder
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RDOrder
+Starting... (2027-01-01 19:51:03)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2027-01-01 19:51:03.
+Error: Invariant RDoHandOver is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cDur = <<FALSE, FALSE>>
+/\ at = <<"returned", "returned">>
+/\ died = <<"none", "none">>
+/\ decision = <<"none", "none">>
+/\ wDur = <<FALSE, FALSE>>
+
+State 2: <WriteResult(1) line 73, col 3 to line 76, col 45 of module RDOrder>
+/\ cDur = <<FALSE, FALSE>>
+/\ at = <<"returned", "returned">>
+/\ died = <<"none", "none">>
+/\ decision = <<"none", "none">>
+/\ wDur = <<TRUE, FALSE>>
+
+State 3: <NextTask(1) line 91, col 3 to line 94, col 47 of module RDOrder>
+/\ cDur = <<FALSE, FALSE>>
+/\ at = <<"next_task", "returned">>
+/\ died = <<"none", "none">>
+/\ decision = <<"none", "none">>
+/\ wDur = <<TRUE, FALSE>>
+
+State 4: <Kill(1) line 99, col 3 to line 103, col 31 of module RDOrder>
+/\ cDur = <<FALSE, FALSE>>
+/\ at = <<"dead", "returned">>
+/\ died = <<"next_task", "none">>
+/\ decision = <<"skip", "none">>
+/\ wDur = <<TRUE, FALSE>>
+
+State 5: <NextTask(2) line 91, col 3 to line 94, col 47 of module RDOrder>
+/\ cDur = <<FALSE, FALSE>>
+/\ at = <<"dead", "next_task">>
+/\ died = <<"next_task", "none">>
+/\ decision = <<"skip", "none">>
+/\ wDur = <<TRUE, FALSE>>
+
+State 6: <Kill(2) line 99, col 3 to line 103, col 31 of module RDOrder>
+/\ cDur = <<FALSE, FALSE>>
+/\ at = <<"dead", "dead">>
+/\ died = <<"next_task", "next_task">>
+/\ decision = <<"skip", "rerun">>
+/\ wDur = <<TRUE, FALSE>>
+
+124 states generated, 66 distinct states found, 23 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 00s at (2027-01-01 19:51:03)
+Trace exploration spec path: ./RDOrder_TTrace_1798815063.tla
