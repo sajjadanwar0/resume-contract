@@ -1,0 +1,116 @@
+{
+ "probe": "186_p22_cross_framework_kill",
+ "framework": "langgraph-graph",
+ "label": "pinned",
+ "pins": {
+  "langgraph": "1.2.9",
+  "langgraph-checkpoint": "4.1.1",
+  "langgraph-checkpoint-sqlite": "3.1.0"
+ },
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "utc": "2027-01-01T03:33:02Z",
+ "documented_path": {
+  "documented": "https://docs.langchain.com/oss/python/langgraph/durable-execution",
+  "promise": "durability=\"sync\": changes are persisted before the next step starts",
+  "recovery": "invoke(None, config) on the same thread_id"
+ },
+ "probe_sha256": "8fdb527493bed54eefbc15a5148c422cee13263ab055f6df7ae11a0411e23e46",
+ "reps": 30,
+ "cells": [
+  {
+   "kill": "none",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 5,
+   "usable": 5,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=not_needed": 5
+   },
+   "labels": {
+    "clean": 5
+   },
+   "resume_examples": {},
+   "unusable_examples": []
+  },
+  {
+   "kill": "k1",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=2 s3=1 resume=completed": 30
+   },
+   "labels": {
+    "in_flight_step_repeated_once": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=2 s3=1 resume=completed": {
+     "status": "completed"
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=completed": 30
+   },
+   "labels": {
+    "clean": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=1 resume=completed": {
+     "status": "completed"
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": "task_writes",
+   "slow_ms": 50,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=completed": 30
+   },
+   "labels": {
+    "clean": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=1 resume=completed": {
+     "status": "completed"
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": "checkpoints",
+   "slow_ms": 50,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=completed": 30
+   },
+   "labels": {
+    "clean": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=1 resume=completed": {
+     "status": "completed"
+    }
+   },
+   "unusable_examples": []
+  }
+ ],
+ "recovery_api_present": true,
+ "seconds": 184
+}

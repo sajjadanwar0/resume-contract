@@ -1,0 +1,22 @@
+{
+ "probe": "186_p22_cross_framework_kill",
+ "framework": "pydantic-graph",
+ "label": "current",
+ "pins": {
+  "pydantic-graph": "2.85.0"
+ },
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "utc": "2027-01-01T04:52:56Z",
+ "documented_path": {
+  "documented": "https://ai.pydantic.dev/graph/#state-persistence",
+  "promise": "a snapshot is recorded before and after each node runs, so a run can be resumed",
+  "recovery": "Graph.iter_from_persistence(persistence)"
+ },
+ "probe_sha256": "8fdb527493bed54eefbc15a5148c422cee13263ab055f6df7ae11a0411e23e46",
+ "reps": 30,
+ "cells": [],
+ "recovery_api_present": false,
+ "recovery_api_absent_because": "ModuleNotFoundError: No module named 'pydantic_graph.persistence'"
+}

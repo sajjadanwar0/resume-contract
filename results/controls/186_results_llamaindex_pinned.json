@@ -1,0 +1,97 @@
+{
+ "probe": "186_p22_cross_framework_kill",
+ "framework": "llamaindex",
+ "label": "pinned",
+ "pins": {
+  "llama-index-workflows": "2.22.2"
+ },
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "utc": "2027-01-01T04:50:18Z",
+ "documented_path": {
+  "documented": "https://developers.llamaindex.ai/python/llamaagents/workflows/durable_workflows/",
+  "promise": "no built-in checkpointer; the caller snapshots Context.to_dict() as steps finish; resume is at-least-once and only the last snapshot survives",
+  "recovery": "run(ctx=Context.from_dict(workflow, last snapshot))"
+ },
+ "probe_sha256": "8fdb527493bed54eefbc15a5148c422cee13263ab055f6df7ae11a0411e23e46",
+ "reps": 30,
+ "cells": [
+  {
+   "kill": "none",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 5,
+   "usable": 5,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=not_needed": 5
+   },
+   "labels": {
+    "clean": 5
+   },
+   "resume_examples": {},
+   "unusable_examples": []
+  },
+  {
+   "kill": "k1",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=2 s3=1 resume=completed": 30
+   },
+   "labels": {
+    "in_flight_step_repeated_once": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=2 s3=1 resume=completed": {
+     "status": "completed"
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=completed": 30
+   },
+   "labels": {
+    "clean": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=1 resume=completed": {
+     "status": "completed"
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": "async_save",
+   "slow_ms": 50,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=0 resume=no_snapshot": 30
+   },
+   "labels": {
+    "run_never_finished": 30,
+    "resume_did_not_complete:no_snapshot": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=0 resume=no_snapshot": {
+     "status": "no_snapshot",
+     "detail": "no snapshot was written before the kill"
+    }
+   },
+   "unusable_examples": []
+  }
+ ],
+ "recovery_api_present": true,
+ "seconds": 43
+}

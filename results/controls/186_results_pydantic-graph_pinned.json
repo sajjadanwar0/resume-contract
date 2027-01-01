@@ -1,0 +1,104 @@
+{
+ "probe": "186_p22_cross_framework_kill",
+ "framework": "pydantic-graph",
+ "label": "pinned",
+ "pins": {
+  "pydantic-graph": "1.107.1"
+ },
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "utc": "2027-01-01T04:52:00Z",
+ "documented_path": {
+  "documented": "https://ai.pydantic.dev/graph/#state-persistence",
+  "promise": "a snapshot is recorded before and after each node runs, so a run can be resumed",
+  "recovery": "Graph.iter_from_persistence(persistence)"
+ },
+ "probe_sha256": "8fdb527493bed54eefbc15a5148c422cee13263ab055f6df7ae11a0411e23e46",
+ "reps": 30,
+ "cells": [
+  {
+   "kill": "none",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 5,
+   "usable": 5,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=not_needed": 5
+   },
+   "labels": {
+    "clean": 5
+   },
+   "resume_examples": {},
+   "unusable_examples": []
+  },
+  {
+   "kill": "k1",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=0 resume=resume_refused": 30
+   },
+   "labels": {
+    "run_never_finished": 30,
+    "resume_did_not_complete:resume_refused": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=0 resume=resume_refused": {
+     "status": "resume_refused",
+     "error_type": "GraphRuntimeError",
+     "error": "Unable to restore snapshot from state persistence."
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=0 resume=resume_refused": 30
+   },
+   "labels": {
+    "run_never_finished": 30,
+    "resume_did_not_complete:resume_refused": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=0 resume=resume_refused": {
+     "status": "resume_refused",
+     "error_type": "GraphRuntimeError",
+     "error": "Unable to restore snapshot from state persistence."
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": "store",
+   "slow_ms": 50,
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "s1=1 s2=1 s3=0 resume=resume_refused": 30
+   },
+   "labels": {
+    "run_never_finished": 30,
+    "resume_did_not_complete:resume_refused": 30
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=0 resume=resume_refused": {
+     "status": "resume_refused",
+     "error_type": "GraphRuntimeError",
+     "error": "Unable to restore snapshot from state persistence."
+    }
+   },
+   "unusable_examples": []
+  }
+ ],
+ "recovery_api_present": true,
+ "seconds": 53
+}
