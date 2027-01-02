@@ -1,0 +1,2154 @@
+{
+  "probe": "159_p14_multiproc_saver",
+  "host": "Sajjad",
+  "utc": "2027-01-02T03:35:36+00:00",
+  "backend": "sqlite",
+  "pins": {
+    "langgraph": "1.3.6",
+    "langgraph-checkpoint": "4.4.2",
+    "langgraph-checkpoint-sqlite": "3.2.0",
+    "remit-contract": "0.1.2"
+  },
+  "have_remit": true,
+  "arms": {
+    "race_same_stock": {
+      "reps": 10,
+      "shim": false,
+      "shim_gate": false,
+      "values": [
+        true,
+        true
+      ],
+      "claim_rejections_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gate_fire_distribution": {
+        "2": 10
+      },
+      "reps_with_duplicate_gate_fire": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reps_with_racer_error": [],
+      "reps_where_a_racer_was_served_the_other_value": [],
+      "per_rep": [
+        {
+          "rep": 0,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.8
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 1,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 6.1
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 2,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.7
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 3,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.7
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.3
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 4,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.4
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.8
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 5,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.5
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 6,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 7,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.3
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.4
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 8,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.8
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 9,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.1
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.3
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        }
+      ]
+    },
+    "race_diff_stock": {
+      "reps": 10,
+      "shim": false,
+      "shim_gate": false,
+      "values": [
+        true,
+        false
+      ],
+      "claim_rejections_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gate_fire_distribution": {
+        "2": 10
+      },
+      "reps_with_duplicate_gate_fire": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reps_with_racer_error": [],
+      "reps_where_a_racer_was_served_the_other_value": [],
+      "per_rep": [
+        {
+          "rep": 0,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.4
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 5.5
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 1,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.9
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 4.4
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 2,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 4.8
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 3,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 6.0
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 6.0
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 4,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.8
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 5.4
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 5,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 3.6
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 6,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 3.8
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 7,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.9
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 5.0
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 8,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 6.7
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 4.7
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 9,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.9
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 5.2
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:False",
+            "gate:True"
+          ]
+        }
+      ]
+    },
+    "contention_kill": {
+      "k": 4,
+      "shim": false,
+      "victim_exit": "SIGKILL",
+      "survivors": {
+        "1": {
+          "idx": 1,
+          "interrupted": true,
+          "result": {
+            "x": 1,
+            "pre_out": "pre:done",
+            "decision": true
+          },
+          "error": null
+        },
+        "2": {
+          "idx": 2,
+          "interrupted": true,
+          "result": {
+            "x": 1,
+            "pre_out": "pre:done",
+            "decision": true
+          },
+          "error": null
+        },
+        "3": {
+          "idx": 3,
+          "interrupted": true,
+          "result": {
+            "x": 1,
+            "pre_out": "pre:done",
+            "decision": true
+          },
+          "error": null
+        }
+      },
+      "victim_recovery": {
+        "result": {
+          "x": 1,
+          "pre_out": "pre:done",
+          "decision": true
+        },
+        "error": null
+      },
+      "per_thread_ledger": {
+        "w0": {
+          "gate:True": 1,
+          "pre": 1
+        },
+        "w1": {
+          "gate:True": 1,
+          "pre": 1
+        },
+        "w2": {
+          "gate:True": 1,
+          "pre": 1
+        },
+        "w3": {
+          "gate:True": 1,
+          "pre": 1
+        }
+      },
+      "per_thread_exactly_once": true,
+      "victim_recovered_ok": true
+    },
+    "race_same_shim": {
+      "reps": 10,
+      "shim": true,
+      "shim_gate": false,
+      "values": [
+        true,
+        true
+      ],
+      "claim_rejections_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gate_fire_distribution": {
+        "2": 10
+      },
+      "reps_with_duplicate_gate_fire": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reps_with_racer_error": [],
+      "reps_where_a_racer_was_served_the_other_value": [],
+      "per_rep": [
+        {
+          "rep": 0,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.8
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.5
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 1,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.8
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 2,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 3,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.9
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.9
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 4,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.3
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.4
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 5,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.1
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 6,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.6
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.8
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 7,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 6.6
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.5
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 8,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 6.1
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 8.6
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 9,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.4
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            }
+          ],
+          "ledger": {
+            "gate:True": 2,
+            "pre": 1
+          },
+          "gate_fires_total": 2,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        }
+      ]
+    },
+    "race_same_shim_gate": {
+      "reps": 10,
+      "shim": true,
+      "shim_gate": true,
+      "values": [
+        true,
+        true
+      ],
+      "claim_rejections_per_rep": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gate_fire_distribution": {
+        "1": 10
+      },
+      "reps_with_duplicate_gate_fire": [],
+      "reps_with_racer_error": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reps_where_a_racer_was_served_the_other_value": [],
+      "per_rep": [
+        {
+          "rep": 0,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg0 checkpoint=1f2065d7-fce8-6b8f-8001-4d806b8a9ae7 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 4.3
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 1,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg1 checkpoint=1f2065d8-0bfc-6e03-8001-07b16a4d4740 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 1.9
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 2,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg2 checkpoint=1f2065d8-1c21-6e02-8001-52236cc63069 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 3,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg3 checkpoint=1f2065d8-2afe-64f3-8001-524682b43ac4 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 3.1
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 6.7
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 4,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.1
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg4 checkpoint=1f2065d8-3d3e-67b9-8001-9cf95d4cf8c7 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.6
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 5,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 3.8
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg5 checkpoint=1f2065d8-500f-6ff8-8001-316d59098682 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 1.9
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 6,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg6 checkpoint=1f2065d8-5fc7-64f2-8001-7134c095791d is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 5.2
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.3
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 7,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg7 checkpoint=1f2065d8-6e0f-6957-8001-75443a47d367 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.9
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 8,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg8 checkpoint=1f2065d8-7c09-60e8-8001-0bfe4d34a0d2 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.2
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.1
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 9,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.4
+            },
+            {
+              "idx": 1,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rsg9 checkpoint=1f2065d8-8a7c-6b38-8001-11f24847db0a is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.7
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        }
+      ]
+    },
+    "race_diff_shim_gate": {
+      "reps": 10,
+      "shim": true,
+      "shim_gate": true,
+      "values": [
+        true,
+        false
+      ],
+      "claim_rejections_per_rep": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gate_fire_distribution": {
+        "1": 10
+      },
+      "reps_with_duplicate_gate_fire": [],
+      "reps_with_racer_error": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reps_where_a_racer_was_served_the_other_value": [],
+      "per_rep": [
+        {
+          "rep": 0,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg0 checkpoint=1f2065d8-98b4-6a4e-8001-53c0c41ff111 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.9
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 1,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg1 checkpoint=1f2065d8-a67b-6ccb-8001-1c069c6ac5a0 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.0
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 2,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.2
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg2 checkpoint=1f2065d8-b44f-6942-8001-fea4eefd8bd7 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 3.0
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 3,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg3 checkpoint=1f2065d8-c2ec-6257-8001-3f470fc839a9 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 3.3
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 5.5
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:False"
+          ]
+        },
+        {
+          "rep": 4,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 5.6
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg4 checkpoint=1f2065d8-d429-6e7f-8001-fced9cb4cb80 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 3.6
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 5,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": true
+              },
+              "error": null,
+              "dt_ms": 4.0
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg5 checkpoint=1f2065d8-e4da-621e-8001-e472dcf6585a is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.1
+            }
+          ],
+          "ledger": {
+            "gate:True": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:True"
+          ]
+        },
+        {
+          "rep": 6,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg6 checkpoint=1f2065d8-f36b-63d5-8001-1802681aee5e is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 3.1
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 4.2
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:False"
+          ]
+        },
+        {
+          "rep": 7,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg7 checkpoint=1f2065d9-0254-6be4-8001-8d62fffaca75 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.0
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 4.4
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:False"
+          ]
+        },
+        {
+          "rep": 8,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg8 checkpoint=1f2065d9-10a2-6e85-8001-066f2cc28210 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 2.5
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 7.1
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:False"
+          ]
+        },
+        {
+          "rep": 9,
+          "park": {
+            "interrupted": true
+          },
+          "racers": [
+            {
+              "idx": 0,
+              "value": true,
+              "result": null,
+              "error": "RemitConsumeConflict: CO refused (cross-process consume-once): interrupt consumption for thread=631d0f-rdg9 checkpoint=1f2065d9-226c-6b77-8001-e8251c24a2e1 is already claimed by another process; this invocation was rejected before any node executed",
+              "dt_ms": 3.8
+            },
+            {
+              "idx": 1,
+              "value": false,
+              "result": {
+                "x": 1,
+                "pre_out": "pre:done",
+                "decision": false
+              },
+              "error": null,
+              "dt_ms": 5.5
+            }
+          ],
+          "ledger": {
+            "gate:False": 1,
+            "pre": 1
+          },
+          "gate_fires_total": 1,
+          "gate_values_fired": [
+            "gate:False"
+          ]
+        }
+      ]
+    }
+  },
+  "stable": {
+    "co_concurrent_double_resume_inert_all_reps": false,
+    "race_same_gate_fire_distribution": {
+      "2": 10
+    },
+    "race_diff_gate_fire_distribution": {
+      "2": 10
+    },
+    "race_diff_double_consumption_reps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "race_diff_served_other_value_reps": [],
+    "contention_per_thread_exactly_once": true,
+    "contention_victim_park_kill_recovered": true,
+    "shim_race_inert_all_reps": false,
+    "shim_gate_race_same_fire_distribution": {
+      "1": 10
+    },
+    "shim_gate_race_same_duplicate_reps": [],
+    "shim_gate_race_diff_fire_distribution": {
+      "1": 10
+    },
+    "shim_gate_race_diff_served_other_value_reps": [],
+    "shim_gate_loser_rejected_loudly_every_race_rep": true
+  }
+}

@@ -1,0 +1,634 @@
+{
+ "probe": "189_p23_formal_checks",
+ "part": "replay",
+ "utc": "2027-01-02T03:33:12Z",
+ "tlc_version": "TLC2 Version 2026.04.09.014118 (rev: 389440f)",
+ "invocation": "tlc2.TLC -deadlock -config MC.cfg -workers 1 MC.tla, with NTasks = 3 and MaxCrashes = kills in the sequence",
+ "module_sha256": {
+  "StartRuleEntry.tla": "82cb9d8c9a719366d657b3a3fee33708ebed735e29cd1abec4bd9b8f876e73c2",
+  "TraceReplay.tla": "23e464f141e392c52724e60ffc5df220a05402d80ccbb0d78ade999387bf9360"
+ },
+ "probe_sha256": "c6ac7b42cffac5bda9a496e77d5a730dca70789179e12caca7abe758e27354a3",
+ "controls": [
+  {
+   "name": "in_order",
+   "sequence": "E1 F1 T1 R1 E2 F2 T2 R2 E3 F3 T3 R3",
+   "behavior_of_the_reference": true,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": null
+  },
+  {
+   "name": "early_entry",
+   "sequence": "E1 F1 T1 E2 R1 F2 T2 R2 E3 F3 T3 R3",
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4
+  },
+  {
+   "name": "crash_resume_in_order",
+   "sequence": "E1 F1 T1 R1 E2 F2 K E2 F2 T2 R2 E3 F3 T3 R3",
+   "behavior_of_the_reference": true,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": null
+  },
+  {
+   "name": "effect_before_entry",
+   "sequence": "F1 E1 T1 R1",
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": false,
+   "reference_stops_at": 1
+  },
+  {
+   "name": "record_before_return",
+   "sequence": "E1 F1 R1 T1",
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": false,
+   "reference_stops_at": 3
+  },
+  {
+   "name": "record_twice",
+   "sequence": "E1 F1 T1 R1 R1",
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": false,
+   "reference_stops_at": 5
+  },
+  {
+   "name": "recorded_task_runs_again",
+   "sequence": "E1 F1 T1 R1 E2 F2 K E1 F1 T1",
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": false,
+   "reference_stops_at": 8
+  },
+  {
+   "name": "resume_skips_unrecorded_task",
+   "sequence": "E1 F1 T1 E2 F2 K E2 F2 T2",
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": false,
+   "reference_stops_at": 4
+  }
+ ],
+ "distinct_sequences": 71,
+ "receipts": [
+  {
+   "receipt": "187_results_current.json",
+   "receipt_sha256": "a3f06edc200a39bb413f956e087edd3388eec67fe6f50995db635d66bedc5546",
+   "label": "current",
+   "backend": "sqlite",
+   "pins": {
+    "langgraph": "1.3.6",
+    "langgraph-checkpoint": "4.4.2",
+    "langgraph-checkpoint-sqlite": "3.2.0",
+    "langgraph-checkpoint-postgres": "3.3.0",
+    "psycopg": "3.3.11"
+   },
+   "rows": [
+    {
+     "variant": "block",
+     "margin_us": 0,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "block",
+     "margin_us": 100,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "chain",
+     "margin_us": 0,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "chain",
+     "margin_us": 100,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "stock",
+     "margin_us": 0,
+     "executions": 1320,
+     "behavior_of_the_reference": 372,
+     "behavior_of_the_fault_model_only": 948,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "stock",
+     "margin_us": 100,
+     "executions": 1320,
+     "behavior_of_the_reference": 749,
+     "behavior_of_the_fault_model_only": 571,
+     "behavior_of_neither": 0
+    }
+   ]
+  },
+  {
+   "receipt": "187_results_current_postgres.json",
+   "receipt_sha256": "ede866f5fa7e6eb45f961d07cb4a518f58ee7f985cc39ebefbc745bf0178fa70",
+   "label": "current",
+   "backend": "postgres",
+   "pins": {
+    "langgraph": "1.3.6",
+    "langgraph-checkpoint": "4.4.2",
+    "langgraph-checkpoint-sqlite": "3.2.0",
+    "langgraph-checkpoint-postgres": "3.3.0",
+    "psycopg": "3.3.11"
+   },
+   "rows": [
+    {
+     "variant": "block",
+     "margin_us": 0,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "block",
+     "margin_us": 100,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "chain",
+     "margin_us": 0,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "chain",
+     "margin_us": 100,
+     "executions": 1320,
+     "behavior_of_the_reference": 1320,
+     "behavior_of_the_fault_model_only": 0,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "stock",
+     "margin_us": 0,
+     "executions": 1320,
+     "behavior_of_the_reference": 0,
+     "behavior_of_the_fault_model_only": 1320,
+     "behavior_of_neither": 0
+    },
+    {
+     "variant": "stock",
+     "margin_us": 100,
+     "executions": 1320,
+     "behavior_of_the_reference": 0,
+     "behavior_of_the_fault_model_only": 1320,
+     "behavior_of_neither": 0
+    }
+   ]
+  }
+ ],
+ "event_at_which_the_reference_stops_in_fault_only_sequences": {
+  "E2": 56,
+  "E3": 11
+ },
+ "sequences_of_neither_model": [],
+ "p17_holds": true,
+ "p17_fails_in": [],
+ "sequences": {
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R3 R2": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 F2 T2 E3 R1 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 F2 T2 R1 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 F2 T2 R1 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 R1 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 R1 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 E2 R1 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 R1 E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 K E1 F1 T1 R1 E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 R1 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 R1 K E2 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 R1 T2 E3 R2 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 R1 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 R1 T2 R2 E3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 F2 T2 E3 F3 R1 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R3 R2": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 F2 T2 E3 R1 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 F2 T2 R1 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 F2 T2 R1 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 K E1 F1 T1 E2 R1 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R3 R2": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 T3 R2 R1 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 F3 T3 R2 R3 R1": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 K E1 F1 T1 E2 F2 T2 E3 F3 R1 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 K E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 K E1 F1 T1 E2 F2 T2 E3 F3 T3 R1 R3 R2": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 K E1 F1 T1 E2 F2 T2 E3 R1 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 K E1 F1 T1 E2 F2 T2 R1 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 R1 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 E3 R2 F3 T3 R1 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 F3 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 F3 K E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 K E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 R2 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 R2 E3 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R1 R2 E3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R2 E3 R1 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R2 R1 E3 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 F2 T2 R2 R1 E3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 K E2 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 K E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 E3 K E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 E3 R2 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 R2 E3 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 E2 R1 F2 T2 R2 E3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 4,
+   "reference_stops_at_event": "E2"
+  },
+  "E1 F1 T1 R1 E2 F2 K E2 F2 T2 E3 F3 R2 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 11,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 11,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 K E2 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 11,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 K E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": true,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": null,
+   "reference_stops_at_event": null
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 F3 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 F3 R2 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 K E2 F2 T2 E3 F3 T3 R2 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 K E2 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 K E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 R2 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 E3 R2 F3 T3 R3": {
+   "behavior_of_the_reference": false,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": 8,
+   "reference_stops_at_event": "E3"
+  },
+  "E1 F1 T1 R1 E2 F2 T2 R2 E3 F3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": true,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": null,
+   "reference_stops_at_event": null
+  },
+  "E1 F1 T1 R1 E2 F2 T2 R2 E3 F3 T3 R3": {
+   "behavior_of_the_reference": true,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": null,
+   "reference_stops_at_event": null
+  },
+  "E1 F1 T1 R1 E2 F2 T2 R2 E3 K E3 F3 T3 R3": {
+   "behavior_of_the_reference": true,
+   "behavior_of_the_fault_model": true,
+   "reference_stops_at": null,
+   "reference_stops_at_event": null
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "probe": "188_p23_two_call_control",
+ "framework": "crewai-flow",
+ "label": "current",
+ "parts": "CK",
+ "pins": {
+  "crewai": "1.15.56"
+ },
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "utc": "2027-01-02T01:24:57Z",
+ "documented_path": {
+  "documented": "https://docs.crewai.com/en/concepts/checkpointing",
+  "promise": "a checkpoint is written at each selected event; restoring rebuilds the state and continues; automatic writes are best-effort",
+  "recovery": "Flow.from_checkpoint(CheckpointConfig(restore_from=newest file)).kickoff()"
+ },
+ "second_start": "the first-run call of probe 186's adapter, in a new process, on a copy of the crash state",
+ "code_reused": {
+  "probes/186_p22_cross_framework_kill.py": "8fdb527493bed54eefbc15a5148c422cee13263ab055f6df7ae11a0411e23e46"
+ },
+ "probe_sha256": "f924072c0b95f3332d57bfc32f86fd76dcac9c9b6b507791ca31ebd35ae2cbd8",
+ "reps": {
+  "control": 30,
+  "keep": 300,
+  "delayed": 100
+ },
+ "slow_ms": 50,
+ "recovery_api_present": true,
+ "two_calls": [
+  {
+   "kill": "k1",
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "documented": {
+     "s1=1 s2=2 s3=1 resume=completed": 30
+    },
+    "documented_copy": {
+     "s1=1 s2=2 s3=1 resume=completed": 30
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": 30
+    }
+   },
+   "labels": {
+    "documented": {
+     "in_flight_step_repeated_once": 30
+    },
+    "documented_copy": {
+     "in_flight_step_repeated_once": 30
+    },
+    "again_copy": {
+     "completed_step_ran_again": 30,
+     "in_flight_step_repeated_once": 30
+    }
+   },
+   "cycles_where_the_copy_changed_the_documented_outcome": 0,
+   "cycles_where_the_two_calls_left_different_effect_counts": 30,
+   "cycles_where_the_second_start_ran_a_completed_step_again": 30,
+   "examples": {
+    "documented": {
+     "s1=1 s2=2 s3=1 resume=completed": {
+      "checkpoints_found": 1
+     }
+    },
+    "documented_copy": {
+     "s1=1 s2=2 s3=1 resume=completed": {
+      "checkpoints_found": 1
+     }
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": {}
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "documented": {
+     "s1=1 s2=1 s3=1 resume=completed": 30
+    },
+    "documented_copy": {
+     "s1=1 s2=1 s3=1 resume=completed": 30
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": 30
+    }
+   },
+   "labels": {
+    "documented": {
+     "clean": 30
+    },
+    "documented_copy": {
+     "clean": 30
+    },
+    "again_copy": {
+     "completed_step_ran_again": 30
+    }
+   },
+   "cycles_where_the_copy_changed_the_documented_outcome": 0,
+   "cycles_where_the_two_calls_left_different_effect_counts": 30,
+   "cycles_where_the_second_start_ran_a_completed_step_again": 30,
+   "examples": {
+    "documented": {
+     "s1=1 s2=1 s3=1 resume=completed": {
+      "checkpoints_found": 2
+     }
+    },
+    "documented_copy": {
+     "s1=1 s2=1 s3=1 resume=completed": {
+      "checkpoints_found": 2
+     }
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": {}
+    }
+   },
+   "unusable_examples": []
+  }
+ ],
+ "keep": [
+  {
+   "kill": "k2",
+   "slow_kind": null,
+   "slow_ms": 0,
+   "cycles": 300,
+   "usable": 300,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=completed": 300
+   },
+   "labels": {
+    "clean": 300
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=1 resume=completed": {
+     "status": "completed",
+     "checkpoints_found": 2
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "slow_kind": "store",
+   "slow_ms": 50,
+   "cycles": 300,
+   "usable": 300,
+   "outcomes": {
+    "s1=1 s2=1 s3=1 resume=completed": 300
+   },
+   "labels": {
+    "clean": 300
+   },
+   "resume_examples": {
+    "s1=1 s2=1 s3=1 resume=completed": {
+     "status": "completed",
+     "checkpoints_found": 2
+    }
+   },
+   "unusable_examples": []
+  }
+ ],
+ "seconds": 1554
+}

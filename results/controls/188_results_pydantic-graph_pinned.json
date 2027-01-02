@@ -1,0 +1,134 @@
+{
+ "probe": "188_p23_two_call_control",
+ "framework": "pydantic-graph",
+ "label": "pinned",
+ "parts": "C",
+ "pins": {
+  "pydantic-graph": "1.107.1"
+ },
+ "python": "3.12.10",
+ "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+ "cpus": 16,
+ "utc": "2027-01-02T02:11:08Z",
+ "documented_path": {
+  "documented": "https://ai.pydantic.dev/graph/#state-persistence",
+  "promise": "a snapshot is recorded before and after each node runs, so a run can be resumed",
+  "recovery": "Graph.iter_from_persistence(persistence)"
+ },
+ "second_start": "the first-run call of probe 186's adapter, in a new process, on a copy of the crash state",
+ "code_reused": {
+  "probes/186_p22_cross_framework_kill.py": "8fdb527493bed54eefbc15a5148c422cee13263ab055f6df7ae11a0411e23e46"
+ },
+ "probe_sha256": "f924072c0b95f3332d57bfc32f86fd76dcac9c9b6b507791ca31ebd35ae2cbd8",
+ "reps": {
+  "control": 30,
+  "keep": 300,
+  "delayed": 100
+ },
+ "slow_ms": 50,
+ "recovery_api_present": true,
+ "two_calls": [
+  {
+   "kill": "k1",
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "documented": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": 30
+    },
+    "documented_copy": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": 30
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": 30
+    }
+   },
+   "labels": {
+    "documented": {
+     "run_never_finished": 30,
+     "resume_did_not_complete:resume_refused": 30
+    },
+    "documented_copy": {
+     "run_never_finished": 30,
+     "resume_did_not_complete:resume_refused": 30
+    },
+    "again_copy": {
+     "completed_step_ran_again": 30,
+     "in_flight_step_repeated_once": 30
+    }
+   },
+   "cycles_where_the_copy_changed_the_documented_outcome": 0,
+   "cycles_where_the_two_calls_left_different_effect_counts": 30,
+   "cycles_where_the_second_start_ran_a_completed_step_again": 30,
+   "examples": {
+    "documented": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": {
+      "error_type": "GraphRuntimeError",
+      "error": "Unable to restore snapshot from state persistence."
+     }
+    },
+    "documented_copy": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": {
+      "error_type": "GraphRuntimeError",
+      "error": "Unable to restore snapshot from state persistence."
+     }
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": {}
+    }
+   },
+   "unusable_examples": []
+  },
+  {
+   "kill": "k2",
+   "cycles": 30,
+   "usable": 30,
+   "outcomes": {
+    "documented": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": 30
+    },
+    "documented_copy": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": 30
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": 30
+    }
+   },
+   "labels": {
+    "documented": {
+     "run_never_finished": 30,
+     "resume_did_not_complete:resume_refused": 30
+    },
+    "documented_copy": {
+     "run_never_finished": 30,
+     "resume_did_not_complete:resume_refused": 30
+    },
+    "again_copy": {
+     "completed_step_ran_again": 30
+    }
+   },
+   "cycles_where_the_copy_changed_the_documented_outcome": 0,
+   "cycles_where_the_two_calls_left_different_effect_counts": 30,
+   "cycles_where_the_second_start_ran_a_completed_step_again": 30,
+   "examples": {
+    "documented": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": {
+      "error_type": "GraphRuntimeError",
+      "error": "Unable to restore snapshot from state persistence."
+     }
+    },
+    "documented_copy": {
+     "s1=1 s2=1 s3=0 resume=resume_refused": {
+      "error_type": "GraphRuntimeError",
+      "error": "Unable to restore snapshot from state persistence."
+     }
+    },
+    "again_copy": {
+     "s1=2 s2=2 s3=1 resume=completed": {}
+    }
+   },
+   "unusable_examples": []
+  }
+ ],
+ "seconds": 50
+}
